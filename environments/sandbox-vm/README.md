@@ -9,7 +9,7 @@
 GitHub の `main` にある `template-setup.sh` を、使い捨てのVMで動かして保存するため、変更は先に push しておく。
 
 ```sh
-cd ~/own/harness-settings && bun environments/sandbox-vm/sandbox-vm.ts template
+~/own/harness-settings/environments/sandbox-vm/template-create.sh
 ```
 
 ## VMを作る
@@ -28,7 +28,7 @@ VMの中では、`claude` を引数なしで起動すればよい。
 
 | ファイル | 役割 |
 |---|---|
-| `sandbox-vm.ts` | テンプレートを作る入口。 |
+| `template-create.sh` | テンプレートを作る入口。 |
 | `claude/settings.json` | VMの `~/.claude/settings.json` になる設定。 |
 | `template-setup.sh` | VMの中で1回動き、道具・設定・`claude` のラッパーを入れる。 |
 | `environment-prompt.md` | 実行環境の説明。`global/system-prompt.md` に続けて `~/.claude/system-prompt.md` に入る。 |
