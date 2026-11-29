@@ -1,5 +1,5 @@
 // VMの元になるテンプレートを作る。
-//   bun sandbox-vm.ts template   リモートの install.sh で、テンプレートを作り直す
+//   bun sandbox-vm.ts template   リモートの template-setup.sh で、テンプレートを作り直す
 import { tmpdir } from "node:os";
 
 const remote = "https://github.com/RateteDev/harness-settings";
