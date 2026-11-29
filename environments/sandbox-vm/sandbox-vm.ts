@@ -1,10 +1,10 @@
 // VMの元になるテンプレートを作る。
-//   bun hako.ts template   リモートの install.sh で、テンプレートを作り直す
+//   bun sandbox-vm.ts template   リモートの install.sh で、テンプレートを作り直す
 import { tmpdir } from "node:os";
 
 const remote = "https://github.com/RateteDev/harness-settings";
-const template = "hako-base:latest";
-const builder = "hako-template-builder";
+const template = "sandbox-vm-base:latest";
+const builder = "sandbox-vm-template-builder";
 
 async function sbx(...args: string[]): Promise<void> {
   // sbx には今いるディレクトリをVMへつなぐコマンドがあるため、手元のディレクトリから呼ばない。
@@ -19,7 +19,7 @@ async function buildTemplate() {
     await sbx("create", "--name", builder, "shell");
     // 全体の方針のままでは道具の導入元に届かないため、このVMだけすべて許可する。
     await sbx("policy", "allow", "network", "--sandbox", builder, "**");
-    await sbx("exec", builder, "bash", "-c", `git clone --depth 1 ${remote} /tmp/repo && /tmp/repo/environments/hako/install.sh && rm -rf /tmp/repo`);
+    await sbx("exec", builder, "bash", "-c", `git clone --depth 1 ${remote} /tmp/repo && /tmp/repo/environments/sandbox-vm/install.sh && rm -rf /tmp/repo`);
     await sbx("stop", builder);
     await sbx("template", "rm", "--force", template).catch(() => {});
     await sbx("template", "save", builder, template);
@@ -29,7 +29,7 @@ async function buildTemplate() {
 }
 
 if (process.argv[2] !== "template") {
-  console.error("使い方: bun hako.ts template");
+  console.error("使い方: bun sandbox-vm.ts template");
   process.exit(2);
 }
 await buildTemplate();

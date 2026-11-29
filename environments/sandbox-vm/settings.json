@@ -1,0 +1,10 @@
+{
+  "attribution": false,
+  "includeGitInstructions": false,
+  "syncClaudeAiSkills": false,
+  "syncClaudeAiPlugins": false,
+  "permissions": {
+    "defaultMode": "bypassPermissions"
+  },
+  "skipDangerousModePermissionPrompt": true
+}
