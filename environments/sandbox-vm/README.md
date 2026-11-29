@@ -1,37 +1,26 @@
 # sandbox-vm
 
-サンドボックスVM（sbx）の元になるテンプレート `sandbox-vm-base:latest` を作る。
-道具（Bun・Rust・Node.js・Go・agent-browser など）、Claude Code、システムプロンプト、スキル、Itoguchi のローカルの受け口（MCP）を入れる。
+サンドボックスVM（sbx）の元になるテンプレート `sandbox-vm-base:latest` の構成。
 
-## テンプレートを作る
+## VM内にデフォルトで用意する道具
 
-ホストで次を実行する。
-GitHub の `main` にある `template-setup.sh` を、使い捨てのVMで動かして保存するため、変更は先に push しておく。
+| 種類 | 内容 |
+|---|---|
+| 言語・実行環境 | Bun、Node.js（LTS）、Rust（rustfmt・clippy）、Go |
+| 一般の道具 | build-essential、ffmpeg、zip、sqlite3 |
+| ブラウザ操作 | agent-browser |
+| Claude Code | 本体、システムプロンプト、スキル、`claude/settings.json`、`claude` のラッパー |
+| Itoguchi | ローカルの受け口（MCP）、エージェントのアイコン |
 
-```sh
-~/own/harness-settings/environments/sandbox-vm/template-create.sh
-```
-
-## VMを作る
-
-```sh
-sbx create --name <名前> -t sandbox-vm-base:latest shell
-sbx policy allow network --sandbox <名前> '**'
-```
-
-VMの中では、`claude` を引数なしで起動すればよい。
-ラッパー（`~/.local/share/sandbox-vm/bin/claude`）が、毎回 `--system-prompt-file ~/.claude/system-prompt.md` を足して、本物の `~/.local/bin/claude` を呼ぶ。
-システムプロンプトを差し替える設定項目は無いため、起動オプションで渡している。
-権限の確認は、`settings.json` の `permissions.defaultMode` で省く。このVMはサンドボックスだからである。
+- システムプロンプトは、`global/system-prompt.md` に `environment-prompt.md` を続けたもの。
+- ラッパーは、システムプロンプトを差し替える設定項目が無いため、起動オプションで渡す。
+- 権限の確認は、`claude/settings.json` の `permissions.defaultMode` で省く。
 
 ## ファイル
 
 | ファイル | 役割 |
 |---|---|
-| `template-create.sh` | テンプレートを作る入口。 |
+| `template-create.sh` | ホストで動き、テンプレートを作る。 |
+| `template-setup.sh` | VMの中で1回動き、上の道具を入れる。 |
+| `environment-prompt.md` | 実行環境の説明。システムプロンプトに入る。 |
 | `claude/settings.json` | VMの `~/.claude/settings.json` になる設定。 |
-| `template-setup.sh` | VMの中で1回動き、道具・設定・`claude` のラッパーを入れる。 |
-| `environment-prompt.md` | 実行環境の説明。`global/system-prompt.md` に続けて `~/.claude/system-prompt.md` に入る。 |
-
-Itoguchi のアイコンはリポジトリに置かず、`template-setup.sh` が `https://claude.ai/apple-touch-icon.png` から取る。
-取れないとき、または PNG でないときは、テンプレートの作成が失敗する。
