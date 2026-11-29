@@ -31,5 +31,11 @@
   "skipDangerousModePermissionPrompt": true,
   "enabledPlugins": {
     "cc-plugin-easel@builtin": false
+  },
+  "skillOverrides": {
+    "simplify": "off",
+    "code-review": "off",
+    "run": "off",
+    "verify": "off"
   }
 }
