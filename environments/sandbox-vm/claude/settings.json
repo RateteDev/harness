@@ -3,6 +3,7 @@
   "includeGitInstructions": false,
   "syncClaudeAiSkills": false,
   "syncClaudeAiPlugins": false,
+  "disableClaudeAiConnectors": true,
   "permissions": {
     "defaultMode": "bypassPermissions"
   },
