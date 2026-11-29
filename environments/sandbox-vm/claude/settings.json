@@ -21,7 +21,11 @@
       "NotebookEdit",
       "PushNotification",
       "RemoteTrigger",
-      "ReportFindings"
+      "ReportFindings",
+      "ExitPlanMode",
+      "SendFeedback",
+      "SendToProject",
+      "SendToProjectContext"
     ]
   },
   "skipDangerousModePermissionPrompt": true
