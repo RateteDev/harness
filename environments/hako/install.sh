@@ -21,7 +21,7 @@ agent-browser install --with-deps
 
 curl -fsSL https://claude.ai/install.sh | bash
 mkdir -p ~/.claude
-# 既定のシステムプロンプトの代わりに、起動時に --system-prompt-file で渡すファイル。
+# 既定のシステムプロンプトの代わりに渡すファイル。下のラッパーが --system-prompt-file で指す。
 (cat "$repo/global/system-prompt.md"; echo; cat "$repo/environments/hako/environment.md") > ~/.claude/system-prompt.md
 cp -r "$repo/global/skills" ~/.claude/skills
 cat > ~/.claude/settings.json <<'JSON'
@@ -29,9 +29,22 @@ cat > ~/.claude/settings.json <<'JSON'
   "attribution": false,
   "includeGitInstructions": false,
   "syncClaudeAiSkills": false,
-  "syncClaudeAiPlugins": false
+  "syncClaudeAiPlugins": false,
+  "skipDangerousModePermissionPrompt": true
 }
 JSON
+# このVMはサンドボックスなので、claude は必ず権限の確認を省き、このシステムプロンプトで起動する。
+# 本物の claude は更新で差し替わるため置き換えず、PATH の先頭に置くラッパーが、毎回オプションを足して呼ぶ。
+# サブコマンドの前に置いても受け付けられるので、claude mcp などにもそのまま通る。
+# 呼ばれるのは bash だけで、絶対パスで本物を呼べばこの指定は外れる。
+mkdir -p ~/.local/share/hako/bin
+cat > ~/.local/share/hako/bin/claude <<'SH'
+#!/bin/bash
+exec "$HOME/.local/bin/claude" --permission-mode bypassPermissions --system-prompt-file "$HOME/.claude/system-prompt.md" "$@"
+SH
+chmod +x ~/.local/share/hako/bin/claude
+# shellcheck disable=SC2016
+echo 'export PATH="$HOME/.local/share/hako/bin:$PATH"' | sudo tee -a /etc/sandbox-persistent.sh
 # Itoguchi へは、手元で動くローカルの受け口（標準入出力のMCP）で繋ぐ。非公開のリポジトリなので、sbx が渡す GitHub の認証で取る。
 git clone --depth 1 -q https://github.com/RateteDev/itoguchi ~/.local/share/itoguchi
 (cd ~/.local/share/itoguchi && ~/.bun/bin/bun install --frozen-lockfile)

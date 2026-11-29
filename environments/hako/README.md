@@ -19,18 +19,16 @@ sbx create --name <名前> -t hako-base:latest shell
 sbx policy allow network --sandbox <名前> '**'
 ```
 
-VMの中では、次のように Claude Code を対話で起動する。
-
-```sh
-claude --permission-mode bypassPermissions --system-prompt-file ~/.claude/system-prompt.md
-```
+VMの中では、`claude` を引数なしで起動すればよい。
+ラッパー（`~/.local/share/hako/bin/claude`）が、毎回 `--permission-mode bypassPermissions` と `--system-prompt-file ~/.claude/system-prompt.md` を足して、本物の `~/.local/bin/claude` を呼ぶ。
+このVMはサンドボックスなので、権限の確認を省く起動にそろえている。
 
 ## ファイル
 
 | ファイル | 役割 |
 |---|---|
 | `hako.ts` | テンプレートを作る入口。 |
-| `install.sh` | VMの中で1回動き、道具と設定を入れる。 |
+| `install.sh` | VMの中で1回動き、道具・設定・`claude` のラッパーを入れる。 |
 | `environment.md` | 実行環境の説明。`global/system-prompt.md` に続けて `~/.claude/system-prompt.md` に入る。 |
 
 Itoguchi のアイコンはリポジトリに置かず、`install.sh` が `https://claude.ai/apple-touch-icon.png` から取る。
