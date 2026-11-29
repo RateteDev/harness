@@ -1,5 +1,5 @@
 #!/bin/bash
-# テンプレートを作るときに、VMの中で1回動く。道具とハーネスを入れ、各ハーネスへ指示・スキル・MCPサーバーを設定する。
+# テンプレートを作るときに、VMの中で1回動く。道具とClaude Codeを入れ、システムプロンプト・スキル・MCPサーバーを設定する。
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 itoguchi=https://itoguchi.ratete.dev
@@ -18,32 +18,30 @@ curl -fsSL "https://go.dev/dl/$go.linux-amd64.tar.gz" | sudo tar -xz -C /usr/loc
 echo 'export PATH="$HOME/.bun/bin:$HOME/.cargo/bin:/usr/local/go/bin:$PATH"' | sudo tee -a /etc/sandbox-persistent.sh
 sudo npm install --global --silent agent-browser
 agent-browser install --with-deps
-install -D -m 755 "$repo/environments/hako/hako.sh" ~/.local/bin/hako
-install -D -m 644 "$repo/environments/hako/later-mcp.ts" ~/.local/share/hako/later-mcp.ts
 
 curl -fsSL https://claude.ai/install.sh | bash
 mkdir -p ~/.claude
-# 既定のシステムプロンプトの代わりに渡すファイル。hako.sh が --system-prompt-file で指す。
-(cat "$repo/global/system-prompt.md"; echo; cat "$repo/environments/hako/instructions.md") > ~/.claude/system-prompt.md
+# 既定のシステムプロンプトの代わりに、起動時に --system-prompt-file で渡すファイル。
+(cat "$repo/global/system-prompt.md"; echo; cat "$repo/environments/hako/environment.md") > ~/.claude/system-prompt.md
 cp -r "$repo/global/skills" ~/.claude/skills
-# Itoguchi の wait_url（呼ばれるまで待つためのURLを返す）は、次の呼びかけが新しいターンとして届くので使わせない。
-# Claude Code の予約のツールは、ターンごとに終了する -p では発火しないので使わせない。予約は later-mcp.ts のツールで行う。
-# MCPのツールは、既定では名前だけが見え、説明は探したときに読まれる。予約のツールに気づけるよう、説明を始めから見せる。
 cat > ~/.claude/settings.json <<'JSON'
 {
   "attribution": false,
   "includeGitInstructions": false,
   "syncClaudeAiSkills": false,
-  "syncClaudeAiPlugins": false,
-  "env": { "ENABLE_TOOL_SEARCH": "false" },
-  "permissions": { "deny": ["mcp__itoguchi__wait_url", "CronCreate", "CronDelete", "CronList", "ScheduleWakeup"] }
+  "syncClaudeAiPlugins": false
 }
 JSON
 # Itoguchi へは、手元で動くローカルの受け口（標準入出力のMCP）で繋ぐ。非公開のリポジトリなので、sbx が渡す GitHub の認証で取る。
 git clone --depth 1 -q https://github.com/RateteDev/itoguchi ~/.local/share/itoguchi
 (cd ~/.local/share/itoguchi && ~/.bun/bin/bun install --frozen-lockfile)
+# エージェントのアイコン。リポジトリには置かず、作るときに取る。
+icon=$HOME/.local/share/itoguchi/icon.png
+curl -fsSL -A 'Mozilla/5.0' -o "$icon" https://claude.ai/apple-touch-icon.png
+if ! head -c 8 "$icon" | cmp -s - <(printf '\211PNG\r\n\032\n'); then
+  echo "アイコンがPNGではありません: $icon" >&2
+  exit 1
+fi
 # ${ITOGUCHI_TOKEN} は展開せずに書く。接続のときに代わりの値が入り、sbx の中継が本物に差し替える。
 # shellcheck disable=SC2016
-claude mcp add --scope user itoguchi -e ITOGUCHI_API_KEY='${ITOGUCHI_TOKEN}' -e ITOGUCHI_URL="$itoguchi" -- ~/.bun/bin/bun ~/.local/share/itoguchi/mcp/local.ts
-
-claude mcp add --scope user hako -- ~/.bun/bin/bun ~/.local/share/hako/later-mcp.ts
+claude mcp add --scope user itoguchi -e ITOGUCHI_API_KEY='${ITOGUCHI_TOKEN}' -e ITOGUCHI_URL="$itoguchi" -e ITOGUCHI_NAME=Claude -e ITOGUCHI_ICON="$icon" -- ~/.bun/bin/bun ~/.local/share/itoguchi/mcp/local.ts
