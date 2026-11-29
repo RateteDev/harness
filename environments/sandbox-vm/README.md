@@ -15,6 +15,7 @@
 - システムプロンプトは、`global/system-prompt.md` に `environment-prompt.md` を続けたもの。
 - ラッパーは、システムプロンプトを差し替える設定項目が無いため、起動オプションで渡す。
 - 権限の確認は、`claude/settings.json` の `permissions.defaultMode` で省く。
+- 質問・プランモード・予約・worktree・通知・デザイン同期など、VMで使わないツールは、同じファイルの `permissions.deny` で外す。
 
 ## ファイル
 

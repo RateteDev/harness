@@ -8,7 +8,21 @@
   "awaySummaryEnabled": false,
   "permissions": {
     "defaultMode": "bypassPermissions",
-    "deny": ["AskUserQuestion"]
+    "deny": [
+      "AskUserQuestion",
+      "EnterPlanMode",
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "ScheduleWakeup",
+      "DesignSync",
+      "EnterWorktree",
+      "ExitWorktree",
+      "NotebookEdit",
+      "PushNotification",
+      "RemoteTrigger",
+      "ReportFindings"
+    ]
   },
   "skipDangerousModePermissionPrompt": true
 }
