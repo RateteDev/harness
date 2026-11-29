@@ -6,7 +6,7 @@
 ## テンプレートを作る
 
 ホストで次を実行する。
-GitHub の `main` にある `install.sh` を、使い捨てのVMで動かして保存するため、変更は先に push しておく。
+GitHub の `main` にある `template-setup.sh` を、使い捨てのVMで動かして保存するため、変更は先に push しておく。
 
 ```sh
 cd ~/own/harness-settings && bun environments/sandbox-vm/sandbox-vm.ts template
@@ -30,8 +30,8 @@ VMの中では、`claude` を引数なしで起動すればよい。
 |---|---|
 | `sandbox-vm.ts` | テンプレートを作る入口。 |
 | `claude/settings.json` | VMの `~/.claude/settings.json` になる設定。 |
-| `install.sh` | VMの中で1回動き、道具・設定・`claude` のラッパーを入れる。 |
+| `template-setup.sh` | VMの中で1回動き、道具・設定・`claude` のラッパーを入れる。 |
 | `environment-prompt.md` | 実行環境の説明。`global/system-prompt.md` に続けて `~/.claude/system-prompt.md` に入る。 |
 
-Itoguchi のアイコンはリポジトリに置かず、`install.sh` が `https://claude.ai/apple-touch-icon.png` から取る。
+Itoguchi のアイコンはリポジトリに置かず、`template-setup.sh` が `https://claude.ai/apple-touch-icon.png` から取る。
 取れないとき、または PNG でないときは、テンプレートの作成が失敗する。

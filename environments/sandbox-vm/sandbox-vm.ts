@@ -19,7 +19,7 @@ async function buildTemplate() {
     await sbx("create", "--name", builder, "shell");
     // 全体の方針のままでは道具の導入元に届かないため、このVMだけすべて許可する。
     await sbx("policy", "allow", "network", "--sandbox", builder, "**");
-    await sbx("exec", builder, "bash", "-c", `git clone --depth 1 ${remote} /tmp/repo && /tmp/repo/environments/sandbox-vm/install.sh && rm -rf /tmp/repo`);
+    await sbx("exec", builder, "bash", "-c", `git clone --depth 1 ${remote} /tmp/repo && /tmp/repo/environments/sandbox-vm/template-setup.sh && rm -rf /tmp/repo`);
     await sbx("stop", builder);
     await sbx("template", "rm", "--force", template).catch(() => {});
     await sbx("template", "save", builder, template);
