@@ -2,7 +2,7 @@
 # テンプレートを作るときに、VMの中で1回動く。道具とハーネスを入れ、各ハーネスへ指示・スキル・MCPサーバーを設定する。
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
-itoguchi=https://itoguchi.ratete.dev/mcp
+itoguchi=https://itoguchi.ratete.dev
 
 sudo apt-get update -qq
 sudo apt-get install -y -qq build-essential ffmpeg zip sqlite3
@@ -39,8 +39,11 @@ cat > ~/.claude/settings.json <<'JSON'
   "permissions": { "deny": ["mcp__itoguchi__wait_url", "CronCreate", "CronDelete", "CronList", "ScheduleWakeup"] }
 }
 JSON
+# Itoguchi へは、手元で動くローカルの受け口（標準入出力のMCP）で繋ぐ。非公開のリポジトリなので、sbx が渡す GitHub の認証で取る。
+git clone --depth 1 -q https://github.com/RateteDev/itoguchi ~/.local/share/itoguchi
+(cd ~/.local/share/itoguchi && ~/.bun/bin/bun install --frozen-lockfile)
 # ${ITOGUCHI_TOKEN} は展開せずに書く。接続のときに代わりの値が入り、sbx の中継が本物に差し替える。
 # shellcheck disable=SC2016
-claude mcp add --scope user --transport http itoguchi "$itoguchi" --header 'Authorization: Bearer ${ITOGUCHI_TOKEN}'
+claude mcp add --scope user itoguchi -e ITOGUCHI_API_KEY='${ITOGUCHI_TOKEN}' -e ITOGUCHI_URL="$itoguchi" -- ~/.bun/bin/bun ~/.local/share/itoguchi/mcp/local.ts
 
 claude mcp add --scope user hako -- ~/.bun/bin/bun ~/.local/share/hako/later-mcp.ts
