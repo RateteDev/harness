@@ -22,10 +22,10 @@ agent-browser install --with-deps
 curl -fsSL https://claude.ai/install.sh | bash
 mkdir -p ~/.claude
 # 既定のシステムプロンプトの代わりに渡すファイル。下のラッパーが --system-prompt-file で指す。
-(cat "$repo/global/system-prompt.md"; echo; cat "$repo/environments/sandbox-vm/environment.md") > ~/.claude/system-prompt.md
+(cat "$repo/global/system-prompt.md"; echo; cat "$repo/environments/sandbox-vm/environment-prompt.md") > ~/.claude/system-prompt.md
 cp -r "$repo/global/skills" ~/.claude/skills
 # このVMはサンドボックスなので、権限の確認は設定で省く。
-cp "$repo/environments/sandbox-vm/settings.json" ~/.claude/settings.json
+cp "$repo/environments/sandbox-vm/claude/settings.json" ~/.claude/settings.json
 # システムプロンプトを既定のものから差し替える設定項目は無く、起動オプションでしか指定できない。
 # 本物の claude は更新で差し替わるため置き換えず、PATH の先頭に置くラッパーが、毎回オプションを足して呼ぶ。
 # サブコマンドの前に置いても受け付けられるので、claude mcp などにもそのまま通る。

@@ -29,9 +29,9 @@ VMの中では、`claude` を引数なしで起動すればよい。
 | ファイル | 役割 |
 |---|---|
 | `sandbox-vm.ts` | テンプレートを作る入口。 |
-| `settings.json` | VMの `~/.claude/settings.json` になる設定。 |
+| `claude/settings.json` | VMの `~/.claude/settings.json` になる設定。 |
 | `install.sh` | VMの中で1回動き、道具・設定・`claude` のラッパーを入れる。 |
-| `environment.md` | 実行環境の説明。`global/system-prompt.md` に続けて `~/.claude/system-prompt.md` に入る。 |
+| `environment-prompt.md` | 実行環境の説明。`global/system-prompt.md` に続けて `~/.claude/system-prompt.md` に入る。 |
 
 Itoguchi のアイコンはリポジトリに置かず、`install.sh` が `https://claude.ai/apple-touch-icon.png` から取る。
 取れないとき、または PNG でないときは、テンプレートの作成が失敗する。
