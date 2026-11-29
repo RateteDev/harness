@@ -28,5 +28,8 @@
       "SendToProjectContext"
     ]
   },
-  "skipDangerousModePermissionPrompt": true
+  "skipDangerousModePermissionPrompt": true,
+  "enabledPlugins": {
+    "cc-plugin-easel@builtin": false
+  }
 }
