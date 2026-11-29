@@ -4,8 +4,11 @@
   "syncClaudeAiSkills": false,
   "syncClaudeAiPlugins": false,
   "disableClaudeAiConnectors": true,
+  "promptSuggestionEnabled": false,
+  "awaySummaryEnabled": false,
   "permissions": {
-    "defaultMode": "bypassPermissions"
+    "defaultMode": "bypassPermissions",
+    "deny": ["AskUserQuestion"]
   },
   "skipDangerousModePermissionPrompt": true
 }
