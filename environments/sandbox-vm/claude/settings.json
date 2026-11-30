@@ -1,5 +1,9 @@
 {
-  "attribution": false,
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "includeGitInstructions": false,
   "syncClaudeAiSkills": false,
   "syncClaudeAiPlugins": false,
@@ -36,6 +40,14 @@
     "simplify": "off",
     "code-review": "off",
     "run": "off",
-    "verify": "off"
+    "verify": "off",
+    "design": "off",
+    "design-sync": "off",
+    "schedule": "off",
+    "loop": "off",
+    "claude-approvals": "off",
+    "run-skill-generator": "off",
+    "deep-research": "off",
+    "batch": "off"
   }
 }
