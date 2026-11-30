@@ -38,6 +38,9 @@ SH
 chmod +x ~/.local/share/sandbox-vm/bin/claude
 # shellcheck disable=SC2016
 echo 'export PATH="$HOME/.local/share/sandbox-vm/bin:$PATH"' | sudo tee -a /etc/sandbox-persistent.sh
+# sbx は、GitHub の秘密情報の有無にかかわらず、GH_TOKEN に固定のプレースホルダーを入れる。入れない設定は見つからなかった。
+# gh は GH_TOKEN を保存済みのログインより優先するため、VMの中で gh auth login したトークンが使われなくなる。そこで最初に外す。
+echo 'unset GH_TOKEN GITHUB_TOKEN' | sudo tee -a /etc/sandbox-persistent.sh
 # Itoguchi へは、手元で動くローカルの受け口（標準入出力のMCP）で繋ぐ。非公開のリポジトリなので、sbx が渡す GitHub の認証で取る。
 git clone --depth 1 -q https://github.com/RateteDev/itoguchi ~/.local/share/itoguchi
 (cd ~/.local/share/itoguchi && ~/.bun/bin/bun install --frozen-lockfile)
