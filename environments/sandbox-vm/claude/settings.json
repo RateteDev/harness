@@ -49,5 +49,6 @@
     "run-skill-generator": "off",
     "deep-research": "off",
     "batch": "off"
-  }
+  },
+  "autoCompactWindow": 500000
 }
