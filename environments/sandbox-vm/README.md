@@ -2,6 +2,14 @@
 
 サンドボックスVM（sbx）の元になるテンプレート `sandbox-vm-base:latest` の構成。
 
+## 全体構成
+
+![sandbox-vm 全体構成図](assets/architecture.svg)
+
+## 処理フロー
+
+![sandbox-vm 処理フロー図](assets/flow.svg)
+
 ## VM内にデフォルトで用意する道具
 
 | 種類 | 内容 |
