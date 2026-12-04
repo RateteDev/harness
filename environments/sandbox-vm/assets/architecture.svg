@@ -221,22 +221,22 @@
 
   <path d="M 528 182 H 502" stroke="var(--color-mention)" stroke-width="2.4" marker-end="url(#mk-host)"/>
 
-  <rect x="528" y="284" width="174" height="258" rx="14" fill="var(--color-composer)" stroke="var(--color-warning)" stroke-opacity="0.55" stroke-dasharray="5 3"/>
-  <use href="#ic-shield" x="542" y="300" width="20" height="20" color="var(--color-warning)"/>
-  <text x="568" y="314" fill="var(--color-warning)" font-size="13.5" font-weight="700" font-family="sans-serif">認証中継プロキシ</text>
-  <text x="544" y="332" fill="var(--color-muted)" font-size="10.5" font-family="sans-serif">本物の鍵はVM外で保持</text>
+  <rect x="528" y="284" width="174" height="152" rx="14" fill="var(--color-composer)" stroke="var(--color-warning)" stroke-opacity="0.55" stroke-dasharray="5 3"/>
+  <use href="#ic-shield" x="542" y="298" width="20" height="20" color="var(--color-warning)"/>
+  <text x="568" y="312" fill="var(--color-warning)" font-size="13.5" font-weight="700" font-family="sans-serif">認証中継プロキシ</text>
+  <text x="544" y="330" fill="var(--color-muted)" font-size="10.5" font-family="sans-serif">atto の鍵はVM外で保持</text>
 
-  <rect x="540" y="344" width="150" height="82" rx="9" fill="var(--color-sidebar)" stroke="var(--color-border)"/>
-  <use href="#ic-key" x="552" y="360" width="18" height="18" color="var(--color-warning)"/>
-  <text x="576" y="374" fill="var(--color-text)" font-size="12" font-weight="700" font-family="sans-serif">トークン置換</text>
-  <text x="552" y="398" fill="var(--color-text-secondary)" font-size="10.5" font-family="sans-serif">仮値を実APIキーへ</text>
-  <text x="552" y="414" fill="var(--color-muted)" font-size="10" font-family="sans-serif">接続時に自動差替</text>
+  <rect x="540" y="342" width="150" height="82" rx="9" fill="var(--color-sidebar)" stroke="var(--color-border)"/>
+  <use href="#ic-key" x="552" y="358" width="18" height="18" color="var(--color-warning)"/>
+  <text x="576" y="372" fill="var(--color-text)" font-size="12" font-weight="700" font-family="sans-serif">トークン置換</text>
+  <text x="552" y="396" fill="var(--color-text-secondary)" font-size="10.5" font-family="sans-serif">仮値を実APIキーへ</text>
+  <text x="552" y="412" fill="var(--color-muted)" font-size="10" font-family="sans-serif">接続時に自動差替</text>
 
-  <rect x="540" y="442" width="150" height="86" rx="9" fill="var(--color-sidebar)" stroke="var(--color-border)"/>
-  <use href="#ic-key" x="552" y="458" width="18" height="18" color="var(--color-warning)"/>
-  <text x="576" y="472" fill="var(--color-text)" font-size="12" font-weight="700" font-family="sans-serif">GitHub 認証注入</text>
-  <text x="552" y="496" fill="var(--color-text-secondary)" font-size="10.5" font-family="sans-serif">push / gh の通信へ</text>
-  <text x="552" y="512" fill="var(--color-muted)" font-size="10" font-family="sans-serif">ホスト側で資格情報を付与</text>
+  <rect x="528" y="446" width="174" height="96" rx="14" fill="var(--color-composer)" stroke="var(--color-border)"/>
+  <use href="#ic-key" x="542" y="462" width="18" height="18" color="var(--color-mention)"/>
+  <text x="566" y="476" fill="var(--color-text)" font-size="12.5" font-weight="700" font-family="sans-serif">VM 内 gh 認証</text>
+  <text x="544" y="499" fill="var(--color-text-secondary)" font-size="10.5" font-family="sans-serif">gh auth login で保持</text>
+  <text x="544" y="517" fill="var(--color-muted)" font-size="10" font-family="sans-serif">ダミー GH_TOKEN 解除済み</text>
 
   <rect x="726" y="284" width="150" height="258" rx="14" fill="var(--color-composer)" stroke="var(--color-border)"/>
   <use href="#ic-world" x="740" y="300" width="20" height="20" color="var(--color-note)"/>
@@ -248,14 +248,14 @@
   <text x="782" y="377" fill="var(--color-text)" font-size="14" font-weight="700" font-family="sans-serif">atto</text>
   <text x="752" y="404" fill="var(--color-text-secondary)" font-size="10.5" font-family="sans-serif">スレッド対話ボード</text>
 
-  <rect x="738" y="442" width="126" height="86" rx="9" fill="var(--color-sidebar)" stroke="var(--color-mention)" stroke-opacity="0.45"/>
-  <use href="#ic-github" x="750" y="459" width="22" height="22" color="var(--color-text)"/>
-  <text x="780" y="475" fill="var(--color-text)" font-size="14" font-weight="700" font-family="sans-serif">GitHub</text>
-  <text x="752" y="502" fill="var(--color-text-secondary)" font-size="10.5" font-family="sans-serif">設定取得 · 成果保存</text>
+  <rect x="738" y="446" width="126" height="96" rx="9" fill="var(--color-sidebar)" stroke="var(--color-mention)" stroke-opacity="0.45"/>
+  <use href="#ic-github" x="750" y="464" width="22" height="22" color="var(--color-text)"/>
+  <text x="780" y="480" fill="var(--color-text)" font-size="14" font-weight="700" font-family="sans-serif">GitHub</text>
+  <text x="752" y="508" fill="var(--color-text-secondary)" font-size="10.5" font-family="sans-serif">設定取得 · 成果保存</text>
 
   <path d="M 486 375 H 538" stroke="var(--color-syntax-string)" stroke-width="2.2" marker-end="url(#mk-auth)"/>
   <path d="M 690 375 H 736" stroke="var(--color-syntax-string)" stroke-width="2.2" marker-end="url(#mk-atto)"/>
 
-  <path d="M 476 460 H 538" stroke="var(--color-mention)" stroke-width="2.2" marker-end="url(#mk-auth)"/>
-  <path d="M 690 460 H 736" stroke="var(--color-mention)" stroke-width="2.2" marker-end="url(#mk-host)"/>
+  <path d="M 476 460 H 526" stroke="var(--color-mention)" stroke-width="2.2" marker-end="url(#mk-host)"/>
+  <path d="M 702 486 H 736" stroke="var(--color-mention)" stroke-width="2.2" marker-end="url(#mk-host)"/>
 </svg>
