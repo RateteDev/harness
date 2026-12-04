@@ -15,7 +15,7 @@
 | 種類 | 内容 |
 |---|---|
 | 言語・実行環境 | Bun、Node.js（LTS）、Rust（rustfmt・clippy）、Go |
-| 一般の道具 | build-essential、ffmpeg、zip、sqlite3 |
+| 一般の道具 | build-essential、ffmpeg、zip、sqlite3、git-lfs |
 | ブラウザ操作 | agent-browser |
 | Claude Code | 本体、システムプロンプト、スキル、`claude/settings.json`、`claude` のラッパー |
 | Antigravity CLI | `agy` 本体、`agy/settings.json`、`agy/hooks.json`、システムプロンプトの指示ファイル |
@@ -54,5 +54,6 @@ Claude Code の設定に近いものを、`agy-setup.sh` で入れる。ログ�
 | `template-setup.sh` | VMの中で1回動き、上の道具を入れる。 |
 | `agy-setup.sh` | `template-setup.sh` から呼ばれ、`agy` を入れて設定する。単独でも動く。 |
 | `environment-prompt.md` | 実行環境の説明。システムプロンプトに入る。 |
+| `guard-command.sh` | `cloudflared` と `pkill -f` を実行前に拒否する共通の `PreToolUse` フック。 |
 | `claude/settings.json` | VMの `~/.claude/settings.json` になる設定。 |
 | `agy/` | `agy` の設定とフック。 |
