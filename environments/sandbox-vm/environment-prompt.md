@@ -12,6 +12,6 @@
 | コンテナ | Docker |
 
 - 自分で入れた道具の PATH や環境変数は、`/etc/sandbox-persistent.sh` に `export` の行として足す。このファイルはコマンドを実行するたびに読まれるため、シェルの補完スクリプトを読み込む行を入れると、以後のコマンドが何も返さなくなる。
-- GitHub への認証は、VMの外の中継が通信に差し込む。`gh auth status` が未ログインと出ても、`git push` や `gh` はそのまま使える。
+- GitHub への認証は、VM 内でログイン済みの `gh` を使う。`/etc/sandbox-persistent.sh` で `sbx` のプレースホルダー `GH_TOKEN`・`GITHUB_TOKEN` を解除しているため、`git push` や `gh` はそのまま使える。
 - agent-browser は、使う前に `agent-browser skills get core` で使い方を読む。入っている版に合った手順と例が載っている。
 </あなたが動いている実行環境>
