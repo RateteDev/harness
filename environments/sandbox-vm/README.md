@@ -10,6 +10,20 @@
 
 ![sandbox-vm 処理フロー図](assets/flow.svg)
 
+## VM作成後の初回設定
+
+テンプレートから VM を作った直後は、認証情報と Git 作者設定が入っていないため、VM 内で次の手順を 1 回行う。
+
+1. **Claude Code**：`claude` を起動してログインする。
+2. **Antigravity CLI**：`agy` を起動してログインし、データ提供とモデル利用規約の画面に同意する。
+3. **GitHub と Git のコミット作者**：VM 作成直後の `~/.gitconfig` には `user.name`・`user.email` が無く、未設定のままコミットすると `agent <agent@dev.dev.docker.internal>` になる。`gh auth login` に続けて設定する。
+
+```bash
+gh auth login
+git config --global user.name "$(gh api user --jq '.login')"
+git config --global user.email "$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')"
+```
+
 ## VM内にデフォルトで用意する道具
 
 | 種類 | 内容 |
