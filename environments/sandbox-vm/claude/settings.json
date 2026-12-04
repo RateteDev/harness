@@ -50,5 +50,18 @@
     "deep-research": "off",
     "batch": "off"
   },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.local/share/sandbox-vm/hooks/guard-command.sh"
+          }
+        ]
+      }
+    ]
+  },
   "autoCompactWindow": 500000
 }

@@ -5,7 +5,8 @@ repo="$(cd "$(dirname "$0")/../.." && pwd)"
 atto=https://itoguchi.ratete.dev
 
 sudo apt-get update -qq
-sudo apt-get install -y -qq build-essential ffmpeg zip sqlite3
+sudo apt-get install -y -qq build-essential ffmpeg zip sqlite3 git-lfs
+git lfs install
 curl -fsSL https://bun.sh/install | bash
 curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --component rustfmt,clippy
 # Debian が配る Node.js と Go は古いため、公式の配布物から、作るときの最新を入れる。
@@ -30,7 +31,9 @@ cp "$repo/environments/sandbox-vm/claude/settings.json" ~/.claude/settings.json
 # 本物の claude は更新で差し替わるため置き換えず、PATH の先頭に置くラッパーが、毎回オプションを足して呼ぶ。
 # サブコマンドの前に置いても受け付けられるので、claude mcp などにもそのまま通る。
 # 呼ばれるのは bash だけで、絶対パスで本物を呼べばこの指定は外れる。
-mkdir -p ~/.local/share/sandbox-vm/bin
+mkdir -p ~/.local/share/sandbox-vm/bin ~/.local/share/sandbox-vm/hooks
+cp "$repo/environments/sandbox-vm/guard-command.sh" ~/.local/share/sandbox-vm/hooks/guard-command.sh
+chmod +x ~/.local/share/sandbox-vm/hooks/guard-command.sh
 cat > ~/.local/share/sandbox-vm/bin/claude <<'SH'
 #!/bin/bash
 exec "$HOME/.local/bin/claude" --system-prompt-file "$HOME/.claude/system-prompt.md" "$@"
@@ -53,5 +56,5 @@ if ! head -c 8 "$icon" | cmp -s - <(printf '\211PNG\r\n\032\n'); then
 fi
 # ${ITOGUCHI_TOKEN} は、sbx の秘密情報の名前で、展開せずに書く。接続のときに代わりの値が入り、sbx の中継が本物に差し替える。
 # shellcheck disable=SC2016
-claude mcp add --scope user atto -e ATTO_API_KEY='${ITOGUCHI_TOKEN}' -e ATTO_URL="$atto" -e ATTO_NAME=Claude -e ATTO_ICON="$icon" -- ~/.bun/bin/bun ~/.local/share/atto/apps/mcp/local.ts
+claude mcp add --scope user atto -e ATTO_API_KEY='${ITOGUCHI_TOKEN}' -e ATTO_URL="$atto" -e ATTO_NAME=Claude -e ATTO_ICON="$icon" -- ~/.bun/bin/bun ~/.local/share/atto/agents/mcp/local.ts
 "$repo/environments/sandbox-vm/agy-setup.sh"

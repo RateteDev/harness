@@ -21,4 +21,4 @@ ln -sfn "$HOME/.claude/system-prompt.md" "$HOME/.gemini/AGENTS.md"
   -e ATTO_URL="$atto" \
   -e ATTO_NAME=Gemini \
   -e ATTO_ICON="$icon" \
-  atto -- bash -c 'ATTO_API_KEY="$ITOGUCHI_TOKEN" exec "$HOME/.bun/bin/bun" "$HOME/.local/share/atto/apps/mcp/local.ts"'
+  atto -- bash -c 'ATTO_API_KEY="$ITOGUCHI_TOKEN" exec "$HOME/.bun/bin/bun" "$HOME/.local/share/atto/agents/mcp/local.ts"'
