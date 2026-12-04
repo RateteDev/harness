@@ -1,0 +1,10 @@
+{
+  "agentMode": "accept-edits",
+  "toolPermission": "always-proceed",
+  "allowNonWorkspaceAccess": true,
+  "showTips": false,
+  "showFeedbackSurvey": false,
+  "trustedWorkspaces": [
+    "/home/agent/workspace"
+  ]
+}

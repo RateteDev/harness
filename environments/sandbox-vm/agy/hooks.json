@@ -1,0 +1,15 @@
+{
+  "deny-interactive-tools": {
+    "PreToolUse": [
+      {
+        "matcher": "ask_question|schedule",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat > /dev/null; printf %s \"{\\\"decision\\\":\\\"deny\\\",\\\"reason\\\":\\\"This VM does not use this tool.\\\"}\""
+          }
+        ]
+      }
+    ]
+  }
+}

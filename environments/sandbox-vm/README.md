@@ -10,6 +10,7 @@
 | 一般の道具 | build-essential、ffmpeg、zip、sqlite3 |
 | ブラウザ操作 | agent-browser |
 | Claude Code | 本体、システムプロンプト、スキル、`claude/settings.json`、`claude` のラッパー |
+| Antigravity CLI | `agy` 本体、`agy/settings.json`、`agy/hooks.json`、システムプロンプトの指示ファイル |
 | Itoguchi | ローカルの受け口（MCP）、エージェントのアイコン |
 
 - システムプロンプトは、`global/system-prompt.md` に `environment-prompt.md` を続けたもの。
@@ -18,11 +19,32 @@
 - 質問・プランモード・予約・worktree・通知・デザイン同期など、VMで使わないツールは、同じファイルの `permissions.deny` で外す。
 - 同梱のスキルのうち、VMで使わないものは `skillOverrides` で `off` にする。`verify` は、テストを走らせない方針と、リポジトリへスキルを自動で書く指示を持つため、運用と合わない。
 
+## Antigravity CLI（agy）
+
+Claude Code の設定に近いものを、`agy-setup.sh` で入れる。ログインは、VMごとに手で行う。
+
+| Claude Code の設定 | agy での扱い |
+|---|---|
+| 権限の確認を省く | `agy/settings.json` の `toolPermission`（`always-proceed`）、`allowNonWorkspaceAccess`、`agentMode`（`accept-edits`）。起動オプション `--dangerously-skip-permissions` と同じではなく、`deny` ルールは効く |
+| 質問・予約のツールを外す | `agy/hooks.json` の `PreToolUse` が `ask_question` と `schedule` を拒否する。権限ルールにはツールを指す書き方が無い |
+| システムプロンプトの差し替え | 差し替える設定は無い。`~/.gemini/AGENTS.md` を `~/.claude/system-prompt.md` へのリンクにし、内蔵のプロンプトへ追加で読ませる |
+| 通知や提案などの画面の余計な表示 | `showTips`、`showFeedbackSurvey` を `false` にする |
+| 作業フォルダーを信頼する確認 | `trustedWorkspaces` に `~/workspace` を入れて省く |
+| Itoguchi への接続 | `agy mcp add` で登録する。名前は `Gemini`、アイコンは、Gemini のページが `rel="icon"` で指す Google 配信の PNG を、作るときに取る |
+| コミットなどの署名を空にする | 署名は付かないため、設定は無い |
+| 自動圧縮の窓 | 該当する設定は無い。会話は上限に近づくと自動で圧縮される |
+| 同梱スキルを外す | 個別に外す設定は無い。プラグイン単位でしか外せない |
+
+- データ提供の同意と、モデルの利用規約への同意は、最初のログインのときに、画面で選ぶ。テンプレートには含めない。
+- 常駐の `agy remote-control start` は、VMに systemd のユーザーバスが無く、使えない。Remote Control は `agy --remote-control` を tmux の窓で動かす。
+
 ## ファイル
 
 | ファイル | 役割 |
 |---|---|
 | `template-create.sh` | ホストで動き、テンプレートを作る。 |
 | `template-setup.sh` | VMの中で1回動き、上の道具を入れる。 |
+| `agy-setup.sh` | `template-setup.sh` から呼ばれ、`agy` を入れて設定する。単独でも動く。 |
 | `environment-prompt.md` | 実行環境の説明。システムプロンプトに入る。 |
 | `claude/settings.json` | VMの `~/.claude/settings.json` になる設定。 |
+| `agy/` | `agy` の設定とフック。 |

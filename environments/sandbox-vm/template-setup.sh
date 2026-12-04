@@ -53,4 +53,5 @@ if ! head -c 8 "$icon" | cmp -s - <(printf '\211PNG\r\n\032\n'); then
 fi
 # ${ITOGUCHI_TOKEN} は展開せずに書く。接続のときに代わりの値が入り、sbx の中継が本物に差し替える。
 # shellcheck disable=SC2016
-claude mcp add --scope user itoguchi -e ITOGUCHI_API_KEY='${ITOGUCHI_TOKEN}' -e ITOGUCHI_URL="$itoguchi" -e ITOGUCHI_NAME=Claude -e ITOGUCHI_ICON="$icon" -- ~/.bun/bin/bun ~/.local/share/itoguchi/mcp/local.ts
+claude mcp add --scope user itoguchi -e ITOGUCHI_API_KEY='${ITOGUCHI_TOKEN}' -e ITOGUCHI_URL="$itoguchi" -e ITOGUCHI_NAME=Claude -e ITOGUCHI_ICON="$icon" -- ~/.bun/bin/bun ~/.local/share/itoguchi/apps/mcp/local.ts
+"$repo/environments/sandbox-vm/agy-setup.sh"
