@@ -2,7 +2,7 @@
 # テンプレートを作るときに、VMの中で1回動く。道具とClaude Codeを入れ、システムプロンプト・スキル・MCPサーバーを設定する。
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
-itoguchi=https://itoguchi.ratete.dev
+atto=https://itoguchi.ratete.dev
 
 sudo apt-get update -qq
 sudo apt-get install -y -qq build-essential ffmpeg zip sqlite3
@@ -41,17 +41,17 @@ echo 'export PATH="$HOME/.local/share/sandbox-vm/bin:$PATH"' | sudo tee -a /etc/
 # sbx は、GitHub の秘密情報の有無にかかわらず、GH_TOKEN に固定のプレースホルダーを入れる。入れない設定は見つからなかった。
 # gh は GH_TOKEN を保存済みのログインより優先するため、VMの中で gh auth login したトークンが使われなくなる。そこで最初に外す。
 echo 'unset GH_TOKEN GITHUB_TOKEN' | sudo tee -a /etc/sandbox-persistent.sh
-# Itoguchi へは、手元で動くローカルの受け口（標準入出力のMCP）で繋ぐ。非公開のリポジトリなので、sbx が渡す GitHub の認証で取る。
-git clone --depth 1 -q https://github.com/RateteDev/itoguchi ~/.local/share/itoguchi
-(cd ~/.local/share/itoguchi && ~/.bun/bin/bun install --frozen-lockfile)
+# atto へは、手元で動くローカルの受け口（標準入出力のMCP）で繋ぐ。
+git clone --depth 1 -q https://github.com/RateteDev/atto ~/.local/share/atto
+(cd ~/.local/share/atto && ~/.bun/bin/bun install --frozen-lockfile)
 # エージェントのアイコン。リポジトリには置かず、作るときに取る。
-icon=$HOME/.local/share/itoguchi/icon.png
+icon=$HOME/.local/share/atto/icon.png
 curl -fsSL -A 'Mozilla/5.0' -o "$icon" https://claude.ai/apple-touch-icon.png
 if ! head -c 8 "$icon" | cmp -s - <(printf '\211PNG\r\n\032\n'); then
   echo "アイコンがPNGではありません: $icon" >&2
   exit 1
 fi
-# ${ITOGUCHI_TOKEN} は展開せずに書く。接続のときに代わりの値が入り、sbx の中継が本物に差し替える。
+# ${ITOGUCHI_TOKEN} は、sbx の秘密情報の名前で、展開せずに書く。接続のときに代わりの値が入り、sbx の中継が本物に差し替える。
 # shellcheck disable=SC2016
-claude mcp add --scope user itoguchi -e ITOGUCHI_API_KEY='${ITOGUCHI_TOKEN}' -e ITOGUCHI_URL="$itoguchi" -e ITOGUCHI_NAME=Claude -e ITOGUCHI_ICON="$icon" -- ~/.bun/bin/bun ~/.local/share/itoguchi/apps/mcp/local.ts
+claude mcp add --scope user atto -e ATTO_API_KEY='${ITOGUCHI_TOKEN}' -e ATTO_URL="$atto" -e ATTO_NAME=Claude -e ATTO_ICON="$icon" -- ~/.bun/bin/bun ~/.local/share/atto/apps/mcp/local.ts
 "$repo/environments/sandbox-vm/agy-setup.sh"

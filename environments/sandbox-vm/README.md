@@ -11,7 +11,7 @@
 | ブラウザ操作 | agent-browser |
 | Claude Code | 本体、システムプロンプト、スキル、`claude/settings.json`、`claude` のラッパー |
 | Antigravity CLI | `agy` 本体、`agy/settings.json`、`agy/hooks.json`、システムプロンプトの指示ファイル |
-| Itoguchi | ローカルの受け口（MCP）、エージェントのアイコン |
+| atto | ローカルの受け口（MCP）、エージェントのアイコン |
 
 - システムプロンプトは、`global/system-prompt.md` に `environment-prompt.md` を続けたもの。
 - ラッパーは、システムプロンプトを差し替える設定項目が無いため、起動オプションで渡す。
@@ -30,7 +30,7 @@ Claude Code の設定に近いものを、`agy-setup.sh` で入れる。ログ�
 | システムプロンプトの差し替え | 差し替える設定は無い。`~/.gemini/AGENTS.md` を `~/.claude/system-prompt.md` へのリンクにし、内蔵のプロンプトへ追加で読ませる |
 | 通知や提案などの画面の余計な表示 | `showTips`、`showFeedbackSurvey` を `false` にする |
 | 作業フォルダーを信頼する確認 | `trustedWorkspaces` に `~/workspace` を入れて省く |
-| Itoguchi への接続 | `agy mcp add` で登録する。名前は `Gemini`、アイコンは、Gemini のページが `rel="icon"` で指す Google 配信の PNG を、作るときに取る |
+| atto への接続 | `agy mcp add` で登録する。名前は `Gemini`、アイコンは、Gemini のページが `rel="icon"` で指す Google 配信の PNG を、作るときに取る |
 | コミットなどの署名を空にする | 署名は付かないため、設定は無い |
 | 自動圧縮の窓 | 該当する設定は無い。会話は上限に近づくと自動で圧縮される |
 | 同梱スキルを外す | 個別に外す設定は無い。プラグイン単位でしか外せない |
