@@ -51,6 +51,17 @@
     "batch": "off"
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh --claude-hook"
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Bash",

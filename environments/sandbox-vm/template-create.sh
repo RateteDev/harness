@@ -15,7 +15,7 @@ trap 'sbx rm --force "$builder" > /dev/null 2>&1 || true' EXIT
 sbx create --name "$builder" shell
 # 全体の方針のままでは道具の導入元に届かないため、このVMだけすべて許可する。
 sbx policy allow network --sandbox "$builder" '**'
-sbx exec "$builder" bash -c "git clone --depth 1 $remote /tmp/repo && /tmp/repo/environments/sandbox-vm/template-setup.sh && rm -rf /tmp/repo"
+sbx exec "$builder" bash -c "git clone --depth 1 $remote \$HOME/.local/share/harness-settings && \$HOME/.local/share/harness-settings/environments/sandbox-vm/template-setup.sh"
 sbx stop "$builder"
 sbx template rm --force "$template" > /dev/null 2>&1 || true
 sbx template save "$builder" "$template"

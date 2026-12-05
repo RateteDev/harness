@@ -32,11 +32,12 @@ git config --global user.email "$(gh api user --jq '"\(.id)+\(.login)@users.nore
 | 一般の道具 | build-essential、ffmpeg、zip、sqlite3、git-lfs |
 | ブラウザ操作 | agent-browser |
 | Claude Code | 本体、システムプロンプト、スキル、`claude/settings.json`、`claude` のラッパー |
-| Antigravity CLI | `agy` 本体、`agy/settings.json`、`agy/hooks.json`、システムプロンプトの指示ファイル |
+| Antigravity CLI | `agy` 本体、スキル、`agy/settings.json`、`agy/hooks.json`、システムプロンプトの指示ファイル、`agy` のラッパー |
 | atto | ローカルの受け口（MCP）、エージェントのアイコン |
 
 - システムプロンプトは、`global/system-prompt.md` に `environment-prompt.md` を続けたもの。
-- ラッパーは、システムプロンプトを差し替える設定項目が無いため、起動オプションで渡す。
+- システムプロンプト・スキル・フック・設定は `~/.local/share/harness-settings` のクローンから反映する。会話途中のプロンプトキャッシュ切れを防ぐため常時監視は行わず、`claude`・`agy` の起動時と会話の切れ目（Claude Code の `clear`・`compact`、`agy` の新規会話開始）でのみ `main` を取得して更新する。
+- ラッパーは、起動前の設定同期と Claude Code へのシステムプロンプト指定を担う。
 - 権限の確認は、`claude/settings.json` の `permissions.defaultMode` で省く。
 - 質問・プランモード・予約・worktree・通知・デザイン同期など、VMで使わないツールは、同じファイルの `permissions.deny` で外す。
 - 同梱のスキルのうち、VMで使わないものは `skillOverrides` で `off` にする。`verify` は、テストを走らせない方針と、リポジトリへスキルを自動で書く指示を持つため、運用と合わない。
@@ -50,6 +51,8 @@ Claude Code の設定に近いものを、`agy-setup.sh` で入れる。ログ�
 | 権限の確認を省く | `agy/settings.json` の `toolPermission`（`always-proceed`）、`allowNonWorkspaceAccess`、`agentMode`（`accept-edits`）。起動オプション `--dangerously-skip-permissions` と同じではなく、`deny` ルールは効く |
 | 質問・予約のツールを外す | `agy/hooks.json` の `PreToolUse` が `ask_question` と `schedule` を拒否する。権限ルールにはツールを指す書き方が無い |
 | システムプロンプトの差し替え | 差し替える設定は無い。`~/.gemini/AGENTS.md` を `~/.claude/system-prompt.md` へのリンクにし、内蔵のプロンプトへ追加で読ませる |
+| グローバルスキルの共有 | `~/.gemini/config/skills` を `~/.local/share/harness-settings/global/skills` へのリンクにし、Claude Code と同じスキル一式を読む |
+| 設定・スキルの自動追従 | `agy` のラッパー起動時と `SessionStart` フックで `sync-harness-settings.sh` を実行し、会話の切れ目で最新へ追従する（`compact` や `clear` 単体のフックイベントは無い） |
 | 通知や提案などの画面の余計な表示 | `showTips`、`showFeedbackSurvey` を `false` にする |
 | 作業フォルダーを信頼する確認 | `trustedWorkspaces` に `~/workspace` を入れて省く |
 | atto への接続 | `agy mcp add` で登録する。名前は `Gemini`、アイコンは、Gemini のページが `rel="icon"` で指す Google 配信の PNG を、作るときに取る |
@@ -67,6 +70,7 @@ Claude Code の設定に近いものを、`agy-setup.sh` で入れる。ログ�
 | `template-create.sh` | ホストで動き、テンプレートを作る。 |
 | `template-setup.sh` | VMの中で1回動き、上の道具を入れる。 |
 | `agy-setup.sh` | `template-setup.sh` から呼ばれ、`agy` を入れて設定する。単独でも動く。 |
+| `sync-harness-settings.sh` | 起動時や会話の切れ目に `harness-settings` の `main` を取得し、プロンプト・スキル・設定・フックを両ハーネスへ反映する。 |
 | `environment-prompt.md` | 実行環境の説明。システムプロンプトに入る。 |
 | `guard-command.sh` | `cloudflared` と `pkill -f` を実行前に拒否する共通の `PreToolUse` フック。 |
 | `claude/settings.json` | VMの `~/.claude/settings.json` になる設定。 |
