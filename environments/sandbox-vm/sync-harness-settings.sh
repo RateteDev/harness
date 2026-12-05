@@ -70,16 +70,24 @@ apply_repo() {
     && [ -L "$HOME/.gemini/config/skills" ] \
     && [ -s "$HOME/.claude/system-prompt.md" ] \
     && [ -L "$HOME/.gemini/AGENTS.md" ] \
-    && [ -L "$HOME/.gemini/config/hooks.json" ] \
-    && [ -L "$state_dir/hooks/guard-command.sh" ]; then
+    && [ -s "$HOME/.gemini/config/hooks.json" ] \
+    && [ -x "$state_dir/hooks/guard-command.sh" ] \
+    && [ -x "$state_dir/hooks/sync-harness-settings.sh" ]; then
     return 0
   fi
 
   mkdir -p "$HOME/.claude" "$HOME/.gemini/antigravity-cli" "$HOME/.gemini/config" "$state_dir/hooks"
 
-  chmod +x "$repo/environments/sandbox-vm/guard-command.sh" "$repo/environments/sandbox-vm/sync-harness-settings.sh"
-  ln -sfn "$repo/environments/sandbox-vm/guard-command.sh" "$state_dir/hooks/guard-command.sh"
-  ln -sfn "$repo/environments/sandbox-vm/sync-harness-settings.sh" "$state_dir/hooks/sync-harness-settings.sh"
+  local tmp_guard tmp_sync tmp_hooks
+  tmp_guard="$(mktemp "$state_dir/hooks/guard-command.sh.XXXXXX")"
+  cp "$repo/environments/sandbox-vm/guard-command.sh" "$tmp_guard"
+  chmod +x "$tmp_guard"
+  mv -f "$tmp_guard" "$state_dir/hooks/guard-command.sh"
+
+  tmp_sync="$(mktemp "$state_dir/hooks/sync-harness-settings.sh.XXXXXX")"
+  cp "$repo/environments/sandbox-vm/sync-harness-settings.sh" "$tmp_sync"
+  chmod +x "$tmp_sync"
+  mv -f "$tmp_sync" "$state_dir/hooks/sync-harness-settings.sh"
 
   local tmp_prompt
   tmp_prompt="$(mktemp "$HOME/.claude/system-prompt.md.XXXXXX")"
@@ -117,7 +125,9 @@ apply_repo() {
   fi
   mv -f "$tmp_agy" "$HOME/.gemini/antigravity-cli/settings.json"
 
-  ln -sfn "$repo/environments/sandbox-vm/agy/hooks.json" "$HOME/.gemini/config/hooks.json"
+  tmp_hooks="$(mktemp "$HOME/.gemini/config/hooks.json.XXXXXX")"
+  cp "$repo/environments/sandbox-vm/agy/hooks.json" "$tmp_hooks"
+  mv -f "$tmp_hooks" "$HOME/.gemini/config/hooks.json"
 
   printf '%s\n' "$head" > "$state_dir/applied-commit"
 }
