@@ -22,7 +22,6 @@ metadata:
 - **通常コミット**: `[{scope}]{type}: {日本語の概要}`
   - `{scope}`: 影響範囲（例: `[repo]`, `[frontend]`, `[packages]`, `[shared]`）
   - `{type}`: `feat`・`fix`・`refactor`・`docs`・`chore`
-  - ※ ADR（設計決定記録）を追加する場合は、末尾に `#ADR` を付けます（例: `[repo]docs: 認証方式の選定 #ADR`）。
 - **マージコミット**: `{branch} をマージ: {日本語の概要}`
   - ブランチ名と「をマージ」の間に半角スペースを入れます。
 - **概要の書き方**:
