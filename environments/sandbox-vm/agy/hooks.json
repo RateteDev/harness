@@ -3,7 +3,7 @@
     "SessionStart": [
       {
         "type": "command",
-        "command": "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh --agy-hook"
+        "command": "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh"
       }
     ]
   },

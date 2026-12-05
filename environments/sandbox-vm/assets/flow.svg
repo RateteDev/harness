@@ -139,7 +139,7 @@
   <rect x="224" y="358" width="244" height="54" rx="9" fill="var(--color-sidebar)" stroke="var(--color-thinking-accent)" stroke-opacity="0.45"/>
   <use href="#ic-agy" x="238" y="375" width="20" height="20" color="var(--color-thinking-accent)"/>
   <text x="266" y="382" fill="var(--color-thinking-accent)" font-size="12" font-weight="700" font-family="sans-serif">Antigravity (agy) 起動</text>
-  <text x="266" y="400" fill="var(--color-text-secondary)" font-size="10.5" font-family="sans-serif">起動時に設定同期 · 初回手動ログイン</text>
+  <text x="266" y="400" fill="var(--color-text-secondary)" font-size="10.5" font-family="sans-serif">SessionStart で設定同期 · 初回ログイン</text>
 
   <path d="M 468 325 H 494" stroke="var(--color-accent)" stroke-width="2.2" marker-end="url(#fl-auth)"/>
   <path d="M 468 381 H 494" stroke="var(--color-thinking-accent)" stroke-width="2.2" marker-end="url(#fl-auth)"/>

@@ -53,11 +53,11 @@
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "clear|compact",
+        "matcher": "startup|clear|compact",
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh --claude-hook"
+            "command": "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh --claude"
           }
         ]
       }

@@ -24,16 +24,16 @@ sudo npm install --global --silent agent-browser
 agent-browser install --with-deps
 
 curl -fsSL https://claude.ai/install.sh | bash
-mkdir -p "$HOME/.local/share/sandbox-vm/bin" "$HOME/.local/share/sandbox-vm/hooks"
-chmod +x "$target/environments/sandbox-vm/sync-harness-settings.sh" "$target/environments/sandbox-vm/guard-command.sh"
-"$target/environments/sandbox-vm/sync-harness-settings.sh" --apply-only
+mkdir -p "$HOME/.claude" "$HOME/.local/share/sandbox-vm/bin" "$HOME/.local/share/sandbox-vm/hooks"
+(cat "$target/global/system-prompt.md"; echo; cat "$target/environments/sandbox-vm/environment-prompt.md") > "$HOME/.claude/system-prompt.md"
+ln -sfn "$target/global/skills" "$HOME/.claude/skills"
+cp "$target/environments/sandbox-vm/claude/settings.json" "$HOME/.claude/settings.json"
+chmod +x "$target/environments/sandbox-vm/guard-command.sh" "$target/environments/sandbox-vm/sync-harness-settings.sh"
+ln -sfn "$target/environments/sandbox-vm/guard-command.sh" "$HOME/.local/share/sandbox-vm/hooks/guard-command.sh"
+ln -sfn "$target/environments/sandbox-vm/sync-harness-settings.sh" "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh"
 
 cat > "$HOME/.local/share/sandbox-vm/bin/claude" <<'SH'
 #!/bin/bash
-case "${1:-}" in
-  mcp|plugin|plugins|auth|update|install|doctor|--version|-v|--help|-h) ;;
-  *) "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh" ;;
-esac
 exec "$HOME/.local/bin/claude" --system-prompt-file "$HOME/.claude/system-prompt.md" "$@"
 SH
 chmod +x "$HOME/.local/share/sandbox-vm/bin/claude"
@@ -48,5 +48,5 @@ if ! head -c 8 "$icon" | cmp -s - <(printf '\211PNG\r\n\032\n'); then
   echo "アイコンがPNGではありません: $icon" >&2
   exit 1
 fi
-"$HOME/.local/bin/claude" mcp add --scope user atto -e ATTO_API_KEY='${ITOGUCHI_TOKEN}' -e ATTO_URL="$atto" -e ATTO_NAME=Claude -e ATTO_ICON="$icon" -- "$HOME/.bun/bin/bun" "$HOME/.local/share/atto/agents/mcp/local.ts"
+claude mcp add --scope user atto -e ATTO_API_KEY='${ITOGUCHI_TOKEN}' -e ATTO_URL="$atto" -e ATTO_NAME=Claude -e ATTO_ICON="$icon" -- "$HOME/.bun/bin/bun" "$HOME/.local/share/atto/agents/mcp/local.ts"
 "$target/environments/sandbox-vm/agy-setup.sh"

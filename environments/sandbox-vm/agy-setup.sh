@@ -12,23 +12,14 @@ fi
 
 curl -fsSL https://antigravity.google/cli/install.sh | bash
 agy="$HOME/.local/bin/agy"
-mkdir -p "$HOME/.gemini/antigravity-cli" "$HOME/.gemini/config" "$HOME/.local/share/sandbox-vm/bin" "$HOME/.local/share/sandbox-vm/hooks"
-
-chmod +x "$target/environments/sandbox-vm/sync-harness-settings.sh" "$target/environments/sandbox-vm/guard-command.sh"
-"$target/environments/sandbox-vm/sync-harness-settings.sh" --apply-only
-
-cat > "$HOME/.local/share/sandbox-vm/bin/agy" <<'SH'
-#!/bin/bash
-case "${1:-}" in
-  mcp|plugin|plugins|models|usage|help|update|install|conversations|agent|agents|--version|-v|--help|-h) ;;
-  *) "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh" ;;
-esac
-exec "$HOME/.local/bin/agy" "$@"
-SH
-chmod +x "$HOME/.local/share/sandbox-vm/bin/agy"
-if ! grep -qF '$HOME/.local/share/sandbox-vm/bin' /etc/sandbox-persistent.sh 2>/dev/null; then
-  printf '%s\n' 'export PATH="$HOME/.local/share/sandbox-vm/bin:$PATH"' | sudo tee -a /etc/sandbox-persistent.sh
-fi
+mkdir -p "$HOME/.gemini/antigravity-cli" "$HOME/.gemini/config" "$HOME/.local/share/sandbox-vm/hooks"
+cp "$target/environments/sandbox-vm/agy/settings.json" "$HOME/.gemini/antigravity-cli/settings.json"
+ln -sfn "$target/environments/sandbox-vm/agy/hooks.json" "$HOME/.gemini/config/hooks.json"
+ln -sfn "$HOME/.claude/system-prompt.md" "$HOME/.gemini/AGENTS.md"
+ln -sfn "$target/global/skills" "$HOME/.gemini/config/skills"
+chmod +x "$target/environments/sandbox-vm/guard-command.sh" "$target/environments/sandbox-vm/sync-harness-settings.sh"
+ln -sfn "$target/environments/sandbox-vm/guard-command.sh" "$HOME/.local/share/sandbox-vm/hooks/guard-command.sh"
+ln -sfn "$target/environments/sandbox-vm/sync-harness-settings.sh" "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh"
 
 icon="$HOME/.gemini/antigravity-cli/atto-icon.png"
 curl -fsSL -A 'Mozilla/5.0' -o "$icon" https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png
