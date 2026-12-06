@@ -3,6 +3,7 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 target="$HOME/.local/share/harness-settings"
 atto=https://atto.ratete.dev
+hakoniwa=https://hakoniwa.ratete.dev
 
 if [ "$repo" != "$target" ]; then
   mkdir -p "$(dirname "$target")"
@@ -49,4 +50,7 @@ if ! head -c 8 "$icon" | cmp -s - <(printf '\211PNG\r\n\032\n'); then
   exit 1
 fi
 claude mcp add --scope user atto -e ATTO_API_KEY='${ATTO_TOKEN}' -e ATTO_URL="$atto" -e ATTO_NAME=Claude -e ATTO_ICON="$icon" -- "$HOME/.bun/bin/bun" "$HOME/.local/share/atto/agents/mcp/local.ts"
+git clone --depth 1 -q https://github.com/RateteDev/hakoniwa "$HOME/.local/share/hakoniwa"
+(cd "$HOME/.local/share/hakoniwa" && "$HOME/.bun/bin/bun" install --frozen-lockfile)
+claude mcp add --scope user hakoniwa -e HAKONIWA_API_KEY='${HAKONIWA_TOKEN}' -e HAKONIWA_URL="$hakoniwa" -- "$HOME/.bun/bin/bun" "$HOME/.local/share/hakoniwa/apps/mcp/src/index.ts"
 "$target/environments/sandbox-vm/agy-setup.sh"

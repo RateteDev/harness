@@ -3,6 +3,7 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 target="$HOME/.local/share/harness-settings"
 atto=https://atto.ratete.dev
+hakoniwa=https://hakoniwa.ratete.dev
 
 if [ "$repo" != "$target" ] && [ ! -d "$target/.git" ]; then
   mkdir -p "$(dirname "$target")"
@@ -33,3 +34,7 @@ fi
   -e ATTO_NAME=Gemini \
   -e ATTO_ICON="$icon" \
   atto -- bash -c 'ATTO_API_KEY="$ATTO_TOKEN" exec "$HOME/.bun/bin/bun" "$HOME/.local/share/atto/agents/mcp/local.ts"'
+
+"$agy" mcp add \
+  -e HAKONIWA_URL="$hakoniwa" \
+  hakoniwa -- bash -c 'HAKONIWA_API_KEY="$HAKONIWA_TOKEN" exec "$HOME/.bun/bin/bun" "$HOME/.local/share/hakoniwa/apps/mcp/src/index.ts"'

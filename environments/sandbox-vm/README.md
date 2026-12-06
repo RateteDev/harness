@@ -24,8 +24,6 @@ git config --global user.name "$(gh api user --jq '.login')"
 git config --global user.email "$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')"
 ```
 
-4. **hakoniwa**：非公開のリポジトリで、テンプレートを作るときには取れないため、`gh auth login` のあとに `~/.local/share/harness-settings/environments/sandbox-vm/hakoniwa-setup.sh` を実行する。ローカルの受け口（MCP）を入れ、Claude Code と `agy` に登録する。
-
 ## VM内にデフォルトで用意する道具
 
 | 種類 | 内容 |
@@ -36,6 +34,7 @@ git config --global user.email "$(gh api user --jq '"\(.id)+\(.login)@users.nore
 | Claude Code | 本体、システムプロンプト、スキル、`claude/settings.json`、`claude` のラッパー |
 | Antigravity CLI | `agy` 本体、スキル、`agy/settings.json`、`agy/hooks.json`、システムプロンプトの指示ファイル |
 | atto | ローカルの受け口（MCP）、エージェントのアイコン |
+| hakoniwa | ローカルの受け口（MCP） |
 
 キーは VM に置かない。ホストの `sbx secret set-custom` で、`ATTO_TOKEN`（宛先 `atto.ratete.dev`）と `HAKONIWA_TOKEN`（宛先 `hakoniwa.ratete.dev`）を登録しておく。VM には置き換え用の値だけが環境変数で入り、本物のキーは通信の途中で差し込まれる。環境変数は VM を作るときに決まるため、秘密を足したり替えたりしたら VM を作り直す。
 
@@ -74,7 +73,6 @@ Claude Code の設定に近いものを、`agy-setup.sh` で入れる。ログ�
 | `template-create.sh` | ホストで動き、テンプレートを作る。 |
 | `template-setup.sh` | VMの中で1回動き、上の道具を入れる。 |
 | `agy-setup.sh` | `template-setup.sh` から呼ばれ、`agy` を入れて設定する。単独でも動く。 |
-| `hakoniwa-setup.sh` | 初回設定で手で動かし、hakoniwa のローカルの受け口を入れて登録する。 |
 | `sync-harness-settings.sh` | `SessionStart` フックで `harness-settings` を `git pull` し、プロンプトとスキルを最新へ揃える。 |
 | `environment-prompt.md` | 実行環境の説明。システムプロンプトに入る。 |
 | `guard-command.sh` | `cloudflared` と `pkill -f` を実行前に拒否する共通の `PreToolUse` フック。 |
