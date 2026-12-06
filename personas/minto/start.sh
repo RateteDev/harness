@@ -35,4 +35,4 @@ if [ ! -e "$home/.gemini/antigravity-cli/settings.json" ]; then
 fi
 
 cd "$here"
-HOME="$home" exec "$real/.local/bin/agy" "$@"
+HOME="$home" exec "$real/.local/bin/agy" --model gemini-4-hydrogen-medium "$@"
