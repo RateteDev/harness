@@ -27,12 +27,10 @@ ln -sfn "$real/.gemini/config/hooks.json" "$home/.gemini/config/hooks.json"
 ln -sfn "$real/.gemini/config/skills" "$home/.gemini/config/skills"
 
 jq --arg icon "$here/icon.png" \
-  '{mcpServers: {atto: (.mcpServers.atto | .env.ATTO_NAME = "minto" | .env.ATTO_ICON = $icon)}}' \
+  '.mcpServers.atto.env.ATTO_NAME = "minto" | .mcpServers.atto.env.ATTO_ICON = $icon' \
   "$source_config" > "$home/.gemini/config/mcp_config.json"
-if [ ! -e "$home/.gemini/antigravity-cli/settings.json" ]; then
-  jq --arg workspace "$here" '.trustedWorkspaces += [$workspace]' "$source_settings" \
-    > "$home/.gemini/antigravity-cli/settings.json"
-fi
+jq --arg workspace "$here" '.trustedWorkspaces += [$workspace]' "$source_settings" \
+  > "$home/.gemini/antigravity-cli/settings.json"
 
 cd "$here"
 HOME="$home" exec "$real/.local/bin/agy" --model gemini-4-hydrogen-medium "$@"
