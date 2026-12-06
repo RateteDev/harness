@@ -2,7 +2,7 @@
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 target="$HOME/.local/share/harness-settings"
-atto=https://itoguchi.ratete.dev
+atto=https://atto.ratete.dev
 
 if [ "$repo" != "$target" ]; then
   mkdir -p "$(dirname "$target")"
@@ -48,5 +48,5 @@ if ! head -c 8 "$icon" | cmp -s - <(printf '\211PNG\r\n\032\n'); then
   echo "アイコンがPNGではありません: $icon" >&2
   exit 1
 fi
-claude mcp add --scope user atto -e ATTO_API_KEY='${ITOGUCHI_TOKEN}' -e ATTO_URL="$atto" -e ATTO_NAME=Claude -e ATTO_ICON="$icon" -- "$HOME/.bun/bin/bun" "$HOME/.local/share/atto/agents/mcp/local.ts"
+claude mcp add --scope user atto -e ATTO_API_KEY='${ATTO_TOKEN}' -e ATTO_URL="$atto" -e ATTO_NAME=Claude -e ATTO_ICON="$icon" -- "$HOME/.bun/bin/bun" "$HOME/.local/share/atto/agents/mcp/local.ts"
 "$target/environments/sandbox-vm/agy-setup.sh"

@@ -2,7 +2,7 @@
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 target="$HOME/.local/share/harness-settings"
-atto=https://itoguchi.ratete.dev
+atto=https://atto.ratete.dev
 
 if [ "$repo" != "$target" ] && [ ! -d "$target/.git" ]; then
   mkdir -p "$(dirname "$target")"
@@ -32,4 +32,4 @@ fi
   -e ATTO_URL="$atto" \
   -e ATTO_NAME=Gemini \
   -e ATTO_ICON="$icon" \
-  atto -- bash -c 'ATTO_API_KEY="$ITOGUCHI_TOKEN" exec "$HOME/.bun/bin/bun" "$HOME/.local/share/atto/agents/mcp/local.ts"'
+  atto -- bash -c 'ATTO_API_KEY="$ATTO_TOKEN" exec "$HOME/.bun/bin/bun" "$HOME/.local/share/atto/agents/mcp/local.ts"'
