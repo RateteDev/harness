@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
-target="$HOME/.local/share/harness-settings"
+target="$HOME/.local/share/harness"
 atto=https://atto.ratete.dev
 hakoniwa=https://hakoniwa.ratete.dev
 
@@ -18,10 +18,12 @@ cp "$target/environments/sandbox-vm/agy/settings.json" "$HOME/.gemini/antigravit
 ln -sfn "$target/environments/sandbox-vm/agy/hooks.json" "$HOME/.gemini/config/hooks.json"
 ln -sfn "$HOME/.claude/system-prompt.md" "$HOME/.gemini/AGENTS.md"
 ln -sfn "$target/global/skills" "$HOME/.gemini/config/skills"
-chmod +x "$target/environments/sandbox-vm/guard-command.sh" "$target/environments/sandbox-vm/sync-harness-settings.sh" "$target/environments/sandbox-vm/agy-claude"
+chmod +x "$target/environments/sandbox-vm/guard-command.sh" "$target/environments/sandbox-vm/sync-harness.sh" "$target/environments/sandbox-vm/agy-launch" "$target/environments/sandbox-vm/agy-wrapper" "$target/environments/sandbox-vm/agy-claude"
+ln -sfn "$target/environments/sandbox-vm/agy-launch" "$HOME/.local/share/sandbox-vm/bin/agy-launch"
+ln -sfn "$target/environments/sandbox-vm/agy-wrapper" "$HOME/.local/share/sandbox-vm/bin/agy"
 ln -sfn "$target/environments/sandbox-vm/agy-claude" "$HOME/.local/share/sandbox-vm/bin/agy-claude"
 ln -sfn "$target/environments/sandbox-vm/guard-command.sh" "$HOME/.local/share/sandbox-vm/hooks/guard-command.sh"
-ln -sfn "$target/environments/sandbox-vm/sync-harness-settings.sh" "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh"
+ln -sfn "$target/environments/sandbox-vm/sync-harness.sh" "$HOME/.local/share/sandbox-vm/hooks/sync-harness.sh"
 
 icon="$HOME/.gemini/antigravity-cli/atto-icon.png"
 curl -fsSL -A 'Mozilla/5.0' -o "$icon" https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png

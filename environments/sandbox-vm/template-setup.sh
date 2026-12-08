@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
-target="$HOME/.local/share/harness-settings"
+target="$HOME/.local/share/harness"
 atto=https://atto.ratete.dev
 hakoniwa=https://hakoniwa.ratete.dev
 
@@ -29,9 +29,9 @@ mkdir -p "$HOME/.claude" "$HOME/.local/share/sandbox-vm/bin" "$HOME/.local/share
 (cat "$target/global/system-prompt.md"; echo; cat "$target/environments/sandbox-vm/environment-prompt.md") > "$HOME/.claude/system-prompt.md"
 ln -sfn "$target/global/skills" "$HOME/.claude/skills"
 cp "$target/environments/sandbox-vm/claude/settings.json" "$HOME/.claude/settings.json"
-chmod +x "$target/environments/sandbox-vm/guard-command.sh" "$target/environments/sandbox-vm/sync-harness-settings.sh"
+chmod +x "$target/environments/sandbox-vm/guard-command.sh" "$target/environments/sandbox-vm/sync-harness.sh"
 ln -sfn "$target/environments/sandbox-vm/guard-command.sh" "$HOME/.local/share/sandbox-vm/hooks/guard-command.sh"
-ln -sfn "$target/environments/sandbox-vm/sync-harness-settings.sh" "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh"
+ln -sfn "$target/environments/sandbox-vm/sync-harness.sh" "$HOME/.local/share/sandbox-vm/hooks/sync-harness.sh"
 
 cat > "$HOME/.local/share/sandbox-vm/bin/claude" <<'SH'
 #!/bin/bash

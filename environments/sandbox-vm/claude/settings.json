@@ -57,7 +57,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh --claude"
+            "command": "$HOME/.local/share/sandbox-vm/hooks/sync-harness.sh --claude"
           }
         ]
       }

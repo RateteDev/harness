@@ -4,7 +4,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
-    <img src="assets/logo-light.svg" alt="harness-settings のロゴ" width="288">
+    <img src="assets/logo-light.svg" alt="harness のロゴ" width="288">
   </picture>
   <br>
 </p>
@@ -17,7 +17,7 @@
 </p>
 <br/>
 
-# harness-settings
+# harness
 
 Claude Code と Antigravity CLI（`agy`）で共通の行動規範・スキル・環境設定・安全フックを重複なく合成して運用する設定リポジトリ。
 
@@ -38,7 +38,7 @@ Claude Code と Antigravity CLI（`agy`）で共通の行動規範・スキル�
 |---|---|
 | [`global/`](global/system-prompt.md) | 共通システムプロンプトと16個の規約・開発スキル |
 | [`environments/`](environments/sandbox-vm/README.md) | 環境別のプロンプト・設定・安全ガード（[sandbox-vm](environments/sandbox-vm/README.md) ・ [windows](environments/windows/environment-prompt.md)） |
-| [`personas/`](personas/minto/README.md) | 役割別のペルソナ定義と起動スクリプト（[`@minto`](personas/minto/README.md) ・ [`@win`](personas/win/AGENTS.md)） |
+| [`personas/`](personas/minto/README.md) | 役割別のペルソナ定義と起動スクリプト（[`@minto`](personas/minto/README.md) ・ [`@work`](personas/work/README.md) ・ [`@win`](personas/win/AGENTS.md)） |
 
 ## 使い方
 
@@ -47,11 +47,11 @@ VM テンプレートの構築手順は [sandbox-vm](environments/sandbox-vm/REA
 
 ```sh
 # ホストでリポジトリを取得する（初回のみ）
-git clone --depth 1 https://github.com/RateteDev/harness-settings
+git clone --depth 1 https://github.com/RateteDev/harness
 # サンドボックス VM のベーステンプレートを作成する
-bash harness-settings/environments/sandbox-vm/template-create.sh
+bash harness/environments/sandbox-vm/template-create.sh
 # VM 内で @minto ペルソナを Remote Control 付きで起動する
-~/.local/share/harness-settings/personas/minto/start.sh --remote-control
+~/.local/share/harness/personas/minto/start.sh --remote-control
 ```
 
 ## 注意点

@@ -4,7 +4,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../assets/logo-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="../../assets/logo-light.svg">
-    <img src="../../assets/logo-light.svg" alt="harness-settings logo" width="288">
+    <img src="../../assets/logo-light.svg" alt="harness logo" width="288">
   </picture>
   <br>
 </p>
@@ -17,7 +17,7 @@
 </p>
 <br/>
 
-# harness-settings
+# harness
 
 Compose shared behavioral rules, development skills, environment prompts, and safety hooks across Claude Code and Antigravity CLI (`agy`) without duplication.
 
@@ -38,7 +38,7 @@ Compose shared behavioral rules, development skills, environment prompts, and sa
 |---|---|
 | [`global/`](../../global/system-prompt.md) | Shared system prompt and 16 rule/development skills |
 | [`environments/`](../../environments/sandbox-vm/README.md) | Per-environment prompts, settings, and guard hooks ([sandbox-vm](../../environments/sandbox-vm/README.md) ・ [windows](../../environments/windows/environment-prompt.md)) |
-| [`personas/`](../../personas/minto/README.md) | Role-specific persona definitions and launcher ([@minto](../../personas/minto/README.md) ・ [@win](../../personas/win/AGENTS.md)) |
+| [`personas/`](../../personas/minto/README.md) | Role-specific persona definitions and launchers ([@minto](../../personas/minto/README.md) ・ [@work](../../personas/work/README.md) ・ [@win](../../personas/win/AGENTS.md)) |
 
 ## Usage
 
@@ -46,11 +46,11 @@ See [sandbox-vm](../../environments/sandbox-vm/README.md) for full VM provisioni
 
 ```sh
 # Clone the repository on the host (first time only)
-git clone --depth 1 https://github.com/RateteDev/harness-settings
+git clone --depth 1 https://github.com/RateteDev/harness
 # Build the sandbox VM base template
-bash harness-settings/environments/sandbox-vm/template-create.sh
+bash harness/environments/sandbox-vm/template-create.sh
 # Start the @minto persona with Remote Control inside the VM
-~/.local/share/harness-settings/personas/minto/start.sh --remote-control
+~/.local/share/harness/personas/minto/start.sh --remote-control
 ```
 
 ## Notes

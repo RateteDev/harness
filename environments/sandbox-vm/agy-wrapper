@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+exec "$HOME/.local/share/sandbox-vm/bin/agy-launch" \
+  --home gemini \
+  --atto-name Gemini \
+  --atto-icon "$HOME/.gemini/antigravity-cli/atto-icon.png" \
+  -- "$@"

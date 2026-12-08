@@ -1,9 +1,9 @@
 {
-  "sync-harness-settings": {
+  "sync-harness": {
     "SessionStart": [
       {
         "type": "command",
-        "command": "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh"
+        "command": "$HOME/.local/share/sandbox-vm/hooks/sync-harness.sh"
       }
     ]
   },

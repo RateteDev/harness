@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 280" width="860" height="280" role="img" aria-labelledby="title desc">
-  <title id="title">harness-settings architecture</title>
+  <title id="title">harness architecture</title>
   <desc id="desc">Three layers (global/, environments/ for Docker, Debian, and Windows, and personas/ for @minto and @win) flow through SessionStart (Git) and PreToolUse (Shield) to Claude Code and Antigravity CLI, while secrets stay outside the repo in sbx secret.</desc>
   <defs>
     <symbol id="ic-book" viewBox="0 0 24 24">

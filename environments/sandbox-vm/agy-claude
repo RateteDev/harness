@@ -1,47 +1,8 @@
 #!/bin/bash
 set -euo pipefail
-real="$HOME"
-home="$real/.agy-claude-home"
-source_config="$real/.gemini/config/mcp_config.json"
-source_settings="$real/.gemini/antigravity-cli/settings.json"
-target_settings="$home/.gemini/antigravity-cli/settings.json"
-icon="$real/.local/share/atto/icon.png"
-default_model="Claude Opus 5.5 (High)"
-
-for required in "$source_config" "$source_settings" "$real/.gemini/AGENTS.md" "$real/.gemini/config/hooks.json" "$real/.gemini/config/skills" "$icon" "$real/.local/bin/agy"; do
-  if [ ! -e "$required" ]; then
-    echo "必要な設定または実行ファイルが見つかりません: $required" >&2
-    exit 1
-  fi
-done
-
-mkdir -p "$home/.gemini/antigravity-cli" "$home/.gemini/config"
-shopt -s dotglob nullglob
-for entry in "$real"/*; do
-  name="$(basename "$entry")"
-  case "$name" in
-    .gemini | .minto-home | .agy-claude-home) continue ;;
-  esac
-  ln -sfn "$entry" "$home/$name"
-done
-ln -sfn "$real/.gemini/AGENTS.md" "$home/.gemini/AGENTS.md"
-ln -sfn "$real/.gemini/config/hooks.json" "$home/.gemini/config/hooks.json"
-ln -sfn "$real/.gemini/config/skills" "$home/.gemini/config/skills"
-
-jq --arg icon "$icon" \
-  '.mcpServers.atto.env.ATTO_NAME = "Claude" | .mcpServers.atto.env.ATTO_ICON = $icon' \
-  "$source_config" > "$home/.gemini/config/mcp_config.json"
-
-tmp_settings="$(mktemp "$home/.gemini/antigravity-cli/settings.json.XXXXXX")"
-if [ -f "$target_settings" ]; then
-  jq -s --arg model "$default_model" \
-    '.[0] * .[1] | if (.model // "") == "" then .model = $model else . end' \
-    "$source_settings" "$target_settings" > "$tmp_settings"
-else
-  jq --arg model "$default_model" \
-    '.model = $model' \
-    "$source_settings" > "$tmp_settings"
-fi
-mv -f "$tmp_settings" "$target_settings"
-
-HOME="$home" exec "$real/.local/bin/agy" "$@"
+exec "$HOME/.local/share/sandbox-vm/bin/agy-launch" \
+  --home claude \
+  --atto-name Claude \
+  --atto-icon "$HOME/.local/share/atto/icon.png" \
+  --default-model "Claude Opus 5.5 (High)" \
+  -- "$@"

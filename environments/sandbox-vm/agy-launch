@@ -1,0 +1,102 @@
+#!/bin/bash
+set -euo pipefail
+
+home_name=""
+atto_name=""
+atto_icon=""
+default_model=""
+chdir=""
+trusted_workspace=""
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --home)
+      home_name="${2:?--home に値が必要です}"
+      shift 2
+      ;;
+    --atto-name)
+      atto_name="${2:?--atto-name に値が必要です}"
+      shift 2
+      ;;
+    --atto-icon)
+      atto_icon="${2:?--atto-icon に値が必要です}"
+      shift 2
+      ;;
+    --default-model)
+      default_model="${2:?--default-model に値が必要です}"
+      shift 2
+      ;;
+    --chdir)
+      chdir="${2:?--chdir に値が必要です}"
+      shift 2
+      ;;
+    --trusted-workspace)
+      trusted_workspace="${2:?--trusted-workspace に値が必要です}"
+      shift 2
+      ;;
+    --)
+      shift
+      break
+      ;;
+    *)
+      echo "不明なオプションです: $1" >&2
+      exit 1
+      ;;
+  esac
+done
+
+if [ -z "$home_name" ] || [ -z "$atto_name" ] || [ -z "$atto_icon" ]; then
+  echo "--home・--atto-name・--atto-icon は必須です" >&2
+  exit 1
+fi
+
+real="$HOME"
+home="$real/.agy-homes/$home_name"
+source_config="$real/.gemini/config/mcp_config.json"
+source_settings="$real/.gemini/antigravity-cli/settings.json"
+target_settings="$home/.gemini/antigravity-cli/settings.json"
+agy_bin="$real/.local/bin/agy"
+
+for required in "$source_config" "$source_settings" "$real/.gemini/AGENTS.md" "$real/.gemini/config/hooks.json" "$real/.gemini/config/skills" "$atto_icon" "$agy_bin"; do
+  if [ ! -e "$required" ]; then
+    echo "必要な設定または実行ファイルが見つかりません: $required" >&2
+    exit 1
+  fi
+done
+
+mkdir -p "$home/.gemini/antigravity-cli" "$home/.gemini/config"
+shopt -s dotglob nullglob
+for entry in "$real"/*; do
+  name="$(basename "$entry")"
+  case "$name" in
+    .gemini | .agy-homes) continue ;;
+  esac
+  ln -sfn "$entry" "$home/$name"
+done
+ln -sfn "$real/.gemini/AGENTS.md" "$home/.gemini/AGENTS.md"
+ln -sfn "$real/.gemini/config/hooks.json" "$home/.gemini/config/hooks.json"
+ln -sfn "$real/.gemini/config/skills" "$home/.gemini/config/skills"
+
+jq --arg name "$atto_name" --arg icon "$atto_icon" \
+  '.mcpServers.atto.env.ATTO_NAME = $name | .mcpServers.atto.env.ATTO_ICON = $icon' \
+  "$source_config" > "$home/.gemini/config/mcp_config.json"
+
+tmp_settings="$(mktemp "$home/.gemini/antigravity-cli/settings.json.XXXXXX")"
+if [ -f "$target_settings" ]; then
+  jq -s --arg model "$default_model" --arg workspace "$trusted_workspace" \
+    '.[0] * .[1]
+    | if ($model != "" and (.model // "") == "") then .model = $model else . end
+    | if ($workspace != "") then .trustedWorkspaces = ((.trustedWorkspaces // []) + [$workspace] | unique) else . end' \
+    "$source_settings" "$target_settings" > "$tmp_settings"
+else
+  jq --arg model "$default_model" --arg workspace "$trusted_workspace" \
+    'if ($model != "") then .model = $model else . end
+    | if ($workspace != "") then .trustedWorkspaces = ((.trustedWorkspaces // []) + [$workspace] | unique) else . end' \
+    "$source_settings" > "$tmp_settings"
+fi
+mv -f "$tmp_settings" "$target_settings"
+
+if [ -n "$chdir" ]; then
+  cd "$chdir"
+fi
+HOME="$home" exec "$agy_bin" "$@"

@@ -1,6 +1,6 @@
 #!/bin/bash
 cat > /dev/null
-repo="$HOME/.local/share/harness-settings"
+repo="$HOME/.local/share/harness"
 old="$(git -C "$repo" rev-parse HEAD 2>/dev/null || true)"
 if GIT_TERMINAL_PROMPT=0 timeout 8 git -C "$repo" pull --ff-only --quiet 2>/dev/null; then
   if [ "$(git -C "$repo" rev-parse HEAD 2>/dev/null)" != "$old" ]; then
