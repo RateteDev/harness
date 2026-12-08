@@ -76,6 +76,7 @@ Claude Code に近い挙動となるよう `agy-setup.sh` で設定する。
 - データ提供とモデル利用規約への同意は初回ログイン時に画面で選択するためテンプレートに含めない。
 - 常駐型の `agy remote-control start` は VM に systemd のユーザーバスが無いため使えない。
 - Remote Control を使う場合は tmux のウィンドウ内で `agy --remote-control` を起動する。
+- `agy` で Claude モデルを `@Claude` として使う場合は `agy-claude`（例：`agy-claude --remote-control`）を起動する。`~/.agy-claude-home` へホームを分離し `ATTO_NAME=Claude` と既定モデル `Claude Opus 5.5 (High)`（UI や `/model` から変更可能）を設定する。
 
 ## ファイル
 
@@ -84,6 +85,7 @@ Claude Code に近い挙動となるよう `agy-setup.sh` で設定する。
 | `template-create.sh` | ホスト側でベーステンプレートを作成 |
 | `template-setup.sh` | VM 内で 1 回実行してツール群を導入 |
 | `agy-setup.sh` | `agy` を導入・設定（単体実行も可能） |
+| `agy-claude` | ホーム分離で `@Claude` 用の `agy` を起動（既定モデル `Claude Opus 5.5 (High)`） |
 | `sync-harness-settings.sh` | `SessionStart` で `git pull` 同期 |
 | `environment-prompt.md` | プロンプト末尾へ結合する実行環境定義 |
 | `guard-command.sh` | `cloudflared`・`pkill -f` を拒否するフック |

@@ -18,7 +18,7 @@ shopt -s dotglob nullglob
 for entry in "$real"/*; do
   name="$(basename "$entry")"
   case "$name" in
-    .gemini | .minto-home) continue ;;
+    .gemini | .minto-home | .agy-claude-home) continue ;;
   esac
   ln -sfn "$entry" "$home/$name"
 done

@@ -13,12 +13,13 @@ fi
 
 curl -fsSL https://antigravity.google/cli/install.sh | bash
 agy="$HOME/.local/bin/agy"
-mkdir -p "$HOME/.gemini/antigravity-cli" "$HOME/.gemini/config" "$HOME/.local/share/sandbox-vm/hooks"
+mkdir -p "$HOME/.gemini/antigravity-cli" "$HOME/.gemini/config" "$HOME/.local/share/sandbox-vm/bin" "$HOME/.local/share/sandbox-vm/hooks"
 cp "$target/environments/sandbox-vm/agy/settings.json" "$HOME/.gemini/antigravity-cli/settings.json"
 ln -sfn "$target/environments/sandbox-vm/agy/hooks.json" "$HOME/.gemini/config/hooks.json"
 ln -sfn "$HOME/.claude/system-prompt.md" "$HOME/.gemini/AGENTS.md"
 ln -sfn "$target/global/skills" "$HOME/.gemini/config/skills"
-chmod +x "$target/environments/sandbox-vm/guard-command.sh" "$target/environments/sandbox-vm/sync-harness-settings.sh"
+chmod +x "$target/environments/sandbox-vm/guard-command.sh" "$target/environments/sandbox-vm/sync-harness-settings.sh" "$target/environments/sandbox-vm/agy-claude"
+ln -sfn "$target/environments/sandbox-vm/agy-claude" "$HOME/.local/share/sandbox-vm/bin/agy-claude"
 ln -sfn "$target/environments/sandbox-vm/guard-command.sh" "$HOME/.local/share/sandbox-vm/hooks/guard-command.sh"
 ln -sfn "$target/environments/sandbox-vm/sync-harness-settings.sh" "$HOME/.local/share/sandbox-vm/hooks/sync-harness-settings.sh"
 
