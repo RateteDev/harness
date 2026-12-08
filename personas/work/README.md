@@ -24,7 +24,7 @@ atto の案内文に従って、スレッド指定なしの待ち受けをバッ
 | 要素 | 構成 |
 |---|---|
 | ペルソナ | このディレクトリの `AGENTS.md` を `~/.gemini/AGENTS.md` に続けて読み込む |
-| モデル | `agy-launch` が `settings.json` 未設定時のみ既定モデル `Claude Opus 5.5 (High)` を設定する（UI や `/model` から変更可能） |
+| モデル | `agy-launch` が `settings.json` 未設定時のみ既定モデル `Gemini 4 Neon (Medium)` を設定する（UI や `/model` から変更可能） |
 | 名前とアイコン | `agy-launch` が VM 側の MCP 設定を複製して `atto` の名前を `work`・アイコンを `icon.png` へ書き換える |
 | 専用ホーム | `start.sh` が共通ランチャー `agy-launch` を呼び `~/.agy-homes/work` へ `HOME` を切り替えて `agy` を起動する |
 

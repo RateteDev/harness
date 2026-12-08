@@ -5,7 +5,7 @@ exec "$HOME/.local/share/sandbox-vm/bin/agy-launch" \
   --home work \
   --atto-name work \
   --atto-icon "$here/icon.png" \
-  --default-model "Claude Opus 5.5 (High)" \
+  --default-model "Gemini 4 Neon (Medium)" \
   --chdir "$here" \
   --trusted-workspace "$here" \
   -- "$@"
