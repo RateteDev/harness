@@ -36,7 +36,7 @@ Compose shared behavioral rules, development skills, environment prompts, and sa
 
 | Directory | Role |
 |---|---|
-| [`global/`](../../global/system-prompt.md) | Shared system prompt and 16 rule/development skills |
+| [`global/`](../../global/system-prompt.md) | Shared system prompt and 17 rule/development skills |
 | [`environments/`](../../environments/sandbox-vm/README.md) | Per-environment prompts, settings, and guard hooks ([sandbox-vm](../../environments/sandbox-vm/README.md) ・ [windows](../../environments/windows/environment-prompt.md)) |
 | [`personas/`](../../personas/minto/README.md) | Role-specific persona definitions and launchers ([@minto](../../personas/minto/README.md) ・ [@work](../../personas/work/README.md) ・ [@win](../../personas/win/AGENTS.md)) |
 
