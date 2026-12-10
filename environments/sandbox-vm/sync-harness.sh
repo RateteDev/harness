@@ -1,12 +1,20 @@
 #!/bin/bash
 cat > /dev/null
 repo="$HOME/.local/share/harness"
-old="$(git -C "$repo" rev-parse HEAD 2>/dev/null || true)"
-if GIT_TERMINAL_PROMPT=0 timeout 8 git -C "$repo" pull --ff-only --quiet 2>/dev/null; then
-  if [ "$(git -C "$repo" rev-parse HEAD 2>/dev/null)" != "$old" ]; then
-    tmp="$(mktemp "$HOME/.claude/system-prompt.md.XXXXXX")"
-    (cat "$repo/global/system-prompt.md"; echo; cat "$repo/environments/sandbox-vm/environment-prompt.md") > "$tmp"
-    mv -f "$tmp" "$HOME/.claude/system-prompt.md"
+GIT_TERMINAL_PROMPT=0 timeout 8 git -C "$repo" pull --ff-only --quiet 2>/dev/null || true
+global_prompt="$repo/global/system-prompt.md"
+env_prompt="$repo/environments/sandbox-vm/environment-prompt.md"
+target_prompt="$HOME/.claude/system-prompt.md"
+if [ -s "$global_prompt" ] && [ -s "$env_prompt" ]; then
+  tmp="$(mktemp "$target_prompt.XXXXXX")"
+  if (cat "$global_prompt"; echo; cat "$env_prompt") > "$tmp"; then
+    if ! cmp -s "$tmp" "$target_prompt" 2>/dev/null; then
+      mv -f "$tmp" "$target_prompt"
+    else
+      rm -f "$tmp"
+    fi
+  else
+    rm -f "$tmp"
   fi
 fi
 if [ "${1:-}" = "--claude" ]; then

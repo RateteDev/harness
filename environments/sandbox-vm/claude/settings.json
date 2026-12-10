@@ -15,21 +15,7 @@
     "deny": [
       "AskUserQuestion",
       "EnterPlanMode",
-      "CronCreate",
-      "CronDelete",
-      "CronList",
-      "ScheduleWakeup",
-      "DesignSync",
-      "EnterWorktree",
-      "ExitWorktree",
-      "NotebookEdit",
-      "PushNotification",
-      "RemoteTrigger",
-      "ReportFindings",
-      "ExitPlanMode",
-      "SendFeedback",
-      "SendToProject",
-      "SendToProjectContext"
+      "ExitPlanMode"
     ]
   },
   "skipDangerousModePermissionPrompt": true,
@@ -43,8 +29,6 @@
     "verify": "off",
     "design": "off",
     "design-sync": "off",
-    "schedule": "off",
-    "loop": "off",
     "claude-approvals": "off",
     "run-skill-generator": "off",
     "deep-research": "off",

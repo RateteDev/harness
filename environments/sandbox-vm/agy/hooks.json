@@ -10,7 +10,7 @@
   "deny-interactive-tools": {
     "PreToolUse": [
       {
-        "matcher": "ask_question|schedule",
+        "matcher": "ask_question",
         "hooks": [
           {
             "type": "command",

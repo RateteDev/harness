@@ -50,7 +50,7 @@ VM にはダミーの環境変数だけが渡され通信経路上のプロキ�
 - `SessionStart` フック（Claude Code の `startup` / `clear` / `compact` と `agy` のセッション開始）が `git pull` で最新設定へ追従する。
 - Claude Code にはシステムプロンプトを差し替える設定項目が無いためラッパー経由で起動オプションを渡す。
 - 権限確認のスキップは `claude/settings.json` の `permissions.defaultMode` で設定する。
-- 質問・プランモード・スケジュール実行・worktree・通知・デザイン同期など VM で使わないツールは `permissions.deny` で無効化する。
+- 質問・プランモードなど端末側で入力待ちになるツールは `permissions.deny` で無効化する。
 - 同梱スキルのうち不要なものは `skillOverrides` で `off` にする。
 - `verify` はテスト実行やリポジトリへのスキル自動生成を前提とするため運用方針と合わない。
 
@@ -62,7 +62,7 @@ Claude Code に近い挙動となるよう `agy-setup.sh` で設定する。
 | Claude Code の設定 | agy での扱い |
 |---|---|
 | 権限確認 | `agy/settings.json` の `toolPermission`（`always-proceed`）・`allowNonWorkspaceAccess`・`agentMode`（`accept-edits`）で設定する（`deny` ルールは有効） |
-| ツール制限 | `agy/hooks.json` の `PreToolUse` で `ask_question` と `schedule` を拒否する（権限ルールにツール単位の指定が無いため） |
+| ツール制限 | `agy/hooks.json` の `PreToolUse` で `ask_question` を拒否する（権限ルールにツール単位の指定が無いため） |
 | プロンプト | `~/.gemini/AGENTS.md` を `~/.claude/system-prompt.md` へのシンボリックリンクにして追加指示として読み込ませる |
 | スキル共有 | `~/.gemini/config/skills` を `~/.local/share/harness/global/skills` へのシンボリックリンクにして共有する |
 | 自動同期 | `agy/hooks.json` の `SessionStart` で `sync-harness.sh` を実行して最新へ同期する |
