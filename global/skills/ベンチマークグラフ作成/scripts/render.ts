@@ -888,7 +888,7 @@ function buildBarHtml(
       const barW = Math.max(2, valX - plotLeft);
       const secondarySvg =
         item.secondaryValue !== undefined && item.secondaryValue > item.value
-          ? `<rect x="${plotLeft}" y="${barY.toFixed(2)}" width="${Math.max(2, mapX(item.secondaryValue) - plotLeft).toFixed(2)}" height="${barHeight}" rx="3.5" fill="${palette.secondaryBar}"/>`
+          ? `<rect x="${plotLeft}" y="${barY.toFixed(2)}" width="${Math.max(2, mapX(item.secondaryValue) - plotLeft).toFixed(2)}" height="${barHeight}" fill="${palette.secondaryBar}"/>`
           : "";
       const valText = escapeHtml(formatTick(item.value, valueFmt, step));
       const estTextW = estimateTextPx(valText, 6.8, 11) + 14;
@@ -896,7 +896,7 @@ function buildBarHtml(
       const textX = inside ? (valX - 7).toFixed(2) : (valX + 6).toFixed(2);
       const anchor = inside ? "end" : "start";
       const textFill = inside ? (isLightHexColor(item.color) ? "#111827" : "#ffffff") : palette.label;
-      return `${secondarySvg}<rect x="${plotLeft}" y="${barY.toFixed(2)}" width="${barW.toFixed(2)}" height="${barHeight}" rx="3.5" fill="${item.color}"/><text x="${textX}" y="${(cy + 4).toFixed(2)}" text-anchor="${anchor}" fill="${textFill}" font-size="11" font-weight="600">${valText}</text>`;
+      return `${secondarySvg}<rect x="${plotLeft}" y="${barY.toFixed(2)}" width="${barW.toFixed(2)}" height="${barHeight}" fill="${item.color}"/><text x="${textX}" y="${(cy + 4).toFixed(2)}" text-anchor="${anchor}" fill="${textFill}" font-size="11" font-weight="600">${valText}</text>`;
     })
     .join("");
 
