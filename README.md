@@ -36,7 +36,7 @@ Claude Code と Antigravity CLI（`agy`）で共通の行動規範・スキル�
 
 | ディレクトリ | 内容 |
 |---|---|
-| [`global/`](global/system-prompt.md) | 共通システムプロンプトと18個の規約・開発スキル |
+| [`global/`](global/system-prompt.md) | 共通システムプロンプトと19個の規約・開発スキル |
 | [`environments/`](environments/sandbox-vm/README.md) | 環境別のプロンプト・設定・安全ガード（[sandbox-vm](environments/sandbox-vm/README.md) ・ [windows](environments/windows/environment-prompt.md)） |
 | [`personas/`](personas/minto/README.md) | 役割別のペルソナ定義と起動スクリプト（[`@minto`](personas/minto/README.md) ・ [`@work`](personas/work/README.md) ・ [`@win`](personas/win/AGENTS.md)） |
 
