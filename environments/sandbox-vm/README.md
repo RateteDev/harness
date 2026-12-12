@@ -10,13 +10,22 @@ Docker Sandboxes（`sbx`）向けベーステンプレート `sandbox-vm-base:la
 
 ![sandbox-vm 処理フロー図](assets/flow.svg)
 
-## 初回設定
+## 初回設定と再構築
 
-テンプレートから VM を作成した直後は認証情報と Git のユーザー設定が入っていない。
-VM 内で次の手順を 1 回実行する。
+ホスト側で `vm-rebuild.sh` を使うと、旧 VM と不要キャッシュの掃除・ベーステンプレート作成・`dev` VM 作成・`agy` 認証引き継ぎまでまとめて行える。
+再作成直後は GitHub 認証だけ `vm-gh-auth.sh` から PAT を渡して設定する（初回のみ手動で `gh auth login` してもよい）。
 
-1. **Claude Code**：`claude` を起動してログインする。
-2. **Antigravity CLI**：`agy` を起動してログインしデータ提供とモデル利用規約の画面に同意する。
+```sh
+# ホスト側：旧 VM・キャッシュ掃除〜テンプレート再作成〜新 VM 作成
+bash environments/sandbox-vm/vm-rebuild.sh
+# ホスト側：PAT（標準入力）で VM 内の gh 認証と Git 作者設定を完了させる
+bash environments/sandbox-vm/vm-gh-auth.sh dev
+```
+
+手動で VM を作った直後は VM 内で次の設定を行う。
+
+1. **Claude Code**：使う場合のみ `claude` を起動してログインする（テンプレートでは導入のみ）。
+2. **Antigravity CLI**：`agy` を起動してログインしデータ提供とモデル利用規約の画面に同意する（いずれか 1 つのホームで済ませれば、別ホームは `agy-launch` の初回起動時に認証・同意ファイルを自動引き継ぎする）。
 3. **GitHub と Git**：未設定のままコミットすると `agent <agent@dev.dev.docker.internal>` になるため `gh auth login` に続けて設定する。
 
 ```sh
@@ -26,6 +35,13 @@ gh auth login
 git config --global user.name "$(gh api user --jq '.login')"
 # Git の noreply メールアドレスを設定する
 git config --global user.email "$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')"
+```
+
+VM 内で `agy`・`minto`・`work` の `tmux` セッションをまとめて起動するときは `vm-sessions` を使う。
+
+```sh
+# Remote Control 付きで agy / minto / work を起動する（@Claude も足す場合は --with-agy-claude）
+vm-sessions
 ```
 
 ## 同梱ツール
@@ -89,7 +105,10 @@ Claude Code に近い挙動となるよう `agy-setup.sh` で設定する。
 | `agy-launch` | `~/.agy-homes/<name>` へホームを分離して `agy` を起動する共通ランチャー |
 | `agy-wrapper` | `@Gemini` 用に `~/.agy-homes/gemini` 経由で `agy` を起動するラッパー |
 | `agy-claude` | `@Claude` 用に `~/.agy-homes/claude` 経由で `agy` を起動（既定モデル `Claude Opus 5.5 (High)`） |
-| `sync-harness.sh` | `SessionStart` で `git pull` 同期 |
+| `sync-harness.sh` | `SessionStart` で `harness`・`atto`・`hakoniwa` を `git pull` 同期 |
+| `vm-rebuild.sh` | ホスト側でキャッシュ掃除・テンプレート再作成・VM 作成・認証復元を一括実行 |
+| `vm-gh-auth.sh` | ホスト側から PAT 入力で VM 内の `gh` 認証と Git 作者設定を実行 |
+| `vm-sessions.sh` | VM 内で `tmux` セッション `rc`（`agy`・`minto`・`work` 等）を一括起動 |
 | `environment-prompt.md` | プロンプト末尾へ結合する実行環境定義 |
 | `guard-command.sh` | `cloudflared`・`pkill -f` を拒否するフック |
 | `claude/settings.json` | VM 内の `~/.claude/settings.json` 設定 |

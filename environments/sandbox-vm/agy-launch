@@ -65,6 +65,32 @@ for required in "$source_config" "$source_settings" "$real/.gemini/AGENTS.md" "$
 done
 
 mkdir -p "$home/.gemini/antigravity-cli" "$home/.gemini/config"
+
+# 初回起動時は既存のログイン済みホームから認証・同意状態を引き継ぐ（再ログインを1回に抑える）
+seed_agy_auth() {
+  local dst="$home/.gemini/antigravity-cli"
+  [ -f "$dst/antigravity-oauth-token" ] && return 0
+
+  local candidates=("$real/.gemini/antigravity-cli")
+  local d
+  for d in "$real/.agy-homes"/*/.gemini/antigravity-cli; do
+    [ -d "$d" ] && candidates+=("$d")
+  done
+
+  local src file
+  for src in "${candidates[@]}"; do
+    [ "$src" = "$dst" ] && continue
+    [ -f "$src/antigravity-oauth-token" ] || continue
+    for file in antigravity-oauth-token installation_id jetski_state.pbtxt; do
+      if [ -f "$src/$file" ] && [ ! -e "$dst/$file" ]; then
+        cp -p "$src/$file" "$dst/$file"
+      fi
+    done
+    return 0
+  done
+}
+seed_agy_auth
+
 shopt -s dotglob nullglob
 for entry in "$real"/*; do
   name="$(basename "$entry")"

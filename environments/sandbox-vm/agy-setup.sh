@@ -18,10 +18,11 @@ cp "$target/environments/sandbox-vm/agy/settings.json" "$HOME/.gemini/antigravit
 ln -sfn "$target/environments/sandbox-vm/agy/hooks.json" "$HOME/.gemini/config/hooks.json"
 ln -sfn "$HOME/.claude/system-prompt.md" "$HOME/.gemini/AGENTS.md"
 ln -sfn "$target/global/skills" "$HOME/.gemini/config/skills"
-chmod +x "$target/environments/sandbox-vm/guard-command.sh" "$target/environments/sandbox-vm/sync-harness.sh" "$target/environments/sandbox-vm/agy-launch" "$target/environments/sandbox-vm/agy-wrapper" "$target/environments/sandbox-vm/agy-claude"
+chmod +x "$target/environments/sandbox-vm/guard-command.sh" "$target/environments/sandbox-vm/sync-harness.sh" "$target/environments/sandbox-vm/agy-launch" "$target/environments/sandbox-vm/agy-wrapper" "$target/environments/sandbox-vm/agy-claude" "$target/environments/sandbox-vm/vm-sessions.sh"
 ln -sfn "$target/environments/sandbox-vm/agy-launch" "$HOME/.local/share/sandbox-vm/bin/agy-launch"
 ln -sfn "$target/environments/sandbox-vm/agy-wrapper" "$HOME/.local/share/sandbox-vm/bin/agy"
 ln -sfn "$target/environments/sandbox-vm/agy-claude" "$HOME/.local/share/sandbox-vm/bin/agy-claude"
+ln -sfn "$target/environments/sandbox-vm/vm-sessions.sh" "$HOME/.local/share/sandbox-vm/bin/vm-sessions"
 ln -sfn "$target/environments/sandbox-vm/guard-command.sh" "$HOME/.local/share/sandbox-vm/hooks/guard-command.sh"
 ln -sfn "$target/environments/sandbox-vm/sync-harness.sh" "$HOME/.local/share/sandbox-vm/hooks/sync-harness.sh"
 
